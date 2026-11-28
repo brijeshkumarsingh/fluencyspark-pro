@@ -1,0 +1,2907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>FluencySpark Pro — Class 7 English Mastery App</title>
+
+
+<style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-soft: #eef2ff;
+      --accent: #ec4899;
+      --accent-soft: #fdf2f8;
+      --emerald: #10b981;
+      --emerald-soft: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --coral: #f43f5e;
+      --coral-soft: #fff1f2;
+      --sky: #0ea5e9;
+      --sky-soft: #f0f9ff;
+      --purple: #8b5cf6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 28px rgba(79, 70, 229, 0.14);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(145deg, #e0e7ff 0%, #fce7f3 50%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overscroll-behavior-y: none;
+    }
+
+    .hi { font-family: 'Noto Sans Devanagari', 'Nunito', sans-serif; }
+
+    /* App Shell */
+    #app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(30, 41, 59, 0.18);
+      overflow-x: hidden;
+    }
+    @media (min-width: 520px) {
+      #app-shell {
+        margin: 14px 0;
+        min-height: calc(100vh - 28px);
+        border-radius: 30px;
+        border: 4px solid #fff;
+      }
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(99, 102, 241, 0.35);
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(90deg, #4f46e5, #db2777);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--purple);
+      letter-spacing: 0.6px;
+      margin-top: 2px;
+    }
+    .hdr-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      border: 1px solid transparent;
+    }
+    .pill-streak { background: #fff7ed; border-color: #fed7aa; color: #ea580c; }
+    .pill-gems   { background: #f0f9ff; border-color: #bae6fd; color: #0284c7; }
+    .pill-xp     { background: #fffbeb; border-color: #fde68a; color: #d97706; }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .icon-btn:active { transform: scale(0.9); }
+
+    /* Main Content */
+    #main-content {
+      flex: 1;
+      padding: 14px 14px 92px;
+      overflow-y: auto;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+    }
+    @media (min-width: 520px) {
+      .bottom-nav { border-radius: 0 0 26px 26px; }
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 16px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .nav-btn .ico { font-size: 19px; line-height: 1; }
+    .nav-btn .lbl { font-size: 10px; font-weight: 800; }
+
+    /* Cards & Layout Utilities */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    /* Hero Banner */
+    .hero {
+      border-radius: 26px;
+      padding: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #ec4899 100%);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      right: -35px;
+      top: -35px;
+      pointer-events: none;
+    }
+    .companion-box {
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      cursor: pointer;
+      position: relative;
+    }
+    .companion-edit {
+      position: absolute;
+      bottom: -5px;
+      right: -5px;
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 11px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+
+    /* Progress Bars */
+    .pbar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+    .pbar-dark { background: #e2e8f0; }
+    .pfill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fcd34d, #34d399);
+      transition: width 0.4s ease;
+    }
+    .pfill-primary { background: linear-gradient(90deg, #6366f1, #ec4899); }
+    .pfill-green { background: #10b981; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    .btn-coral {
+      background: linear-gradient(135deg, #f43f5e, #ec4899);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.28);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+    }
+    .btn-soft {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .btn-sm { padding: 7px 11px; font-size: 11px; border-radius: 12px; }
+    .btn-full { width: 100%; }
+
+    /* Segmented Tabs & Pills */
+    .seg-bar {
+      display: flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 16px;
+      gap: 4px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .seg-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .scroll-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .scroll-pills::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Inputs */
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .tag-indigo  { background: var(--primary-soft); color: var(--primary-dark); }
+    .tag-emerald { background: var(--emerald-soft); color: #047857; }
+    .tag-coral   { background: var(--coral-soft); color: #be123c; }
+    .tag-amber   { background: var(--amber-soft); color: #b45309; }
+    .tag-sky     { background: var(--sky-soft); color: #0369a1; }
+    .tag-purple  { background: #f3e8ff; color: #7e22ce; }
+
+    /* Visual Emoji Box */
+    .emoji-box {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #eef2ff, #fce7f3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      position: relative;
+      box-shadow: inset 0 2px 6px rgba(99, 102, 241, 0.1);
+    }
+
+    /* 3D Flip Card */
+    .flip-wrap { perspective: 1000px; cursor: pointer; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .flip-front {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Tile Builder */
+    .tile-drop {
+      min-height: 68px;
+      padding: 10px;
+      border-radius: 18px;
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tile-drop.ok { border-color: #10b981; background: #ecfdf5; }
+    .tile-drop.err { border-color: #f43f5e; background: #fff1f2; }
+    .word-tile {
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 2px 0 #cbd5e1;
+      transition: transform 0.1s;
+    }
+    .word-tile:active { transform: translateY(2px); box-shadow: none; }
+    .word-tile.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 2px 0 #3730a3;
+    }
+    .word-tile.used {
+      background: #e2e8f0;
+      border-color: #e2e8f0;
+      color: transparent;
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    /* Quiz Options */
+    .opt-btn {
+      padding: 13px 10px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .opt-btn.correct { background: #10b981; border-color: #059669; color: #fff; }
+    .opt-btn.wrong   { background: #f43f5e; border-color: #e11d48; color: #fff; }
+    .opt-btn.dim     { opacity: 0.5; }
+
+    /* Modal & Toast */
+    #toast-box {
+      position: fixed;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: 90%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 9px 16px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      text-align: center;
+      animation: popIn 0.22s ease-out;
+    }
+    .toast-ok   { background: #059669; }
+    .toast-err  { background: #e11d48; }
+    .toast-gold { background: linear-gradient(90deg, #f59e0b, #ec4899); }
+    .toast-info { background: #1e293b; }
+
+    #modal-root {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    #modal-root.open { display: flex; }
+    @media (min-width: 520px) { #modal-root { align-items: center; } }
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+      animation: popIn 0.22s ease-out;
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .float { animation: floatSlow 2.8s ease-in-out infinite; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop { animation: popIn 0.22s ease-out; }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(180px) rotate(420deg); opacity: 0; }
+    }
+    .confetti {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      z-index: 99;
+      pointer-events: none;
+      animation: confettiFall 0.95s ease-out forwards;
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  
+    /* Android Edge-to-Edge Safe Area & Offline Font Tuning */
+    body {
+      font-family: 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+    }
+    .app-header {
+      padding-top: max(10px, env(safe-area-inset-top));
+    }
+    .bottom-nav {
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+    #main-content {
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+    @media (max-width: 519px) {
+      #app-shell {
+        max-width: 100%;
+        box-shadow: none;
+      }
+      .bottom-nav {
+        max-width: 100%;
+      }
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+<body>
+  <div id="app-shell">
+    <!-- TOP HEADER -->
+    <header class="app-header">
+      <div class="brand" onclick="switchTab('home')">
+        <div class="brand-icon">✨</div>
+        <div>
+          <div class="brand-title">FluencySpark Pro</div>
+          <div class="brand-sub">CLASS 7 • HI ↔ EN</div>
+        </div>
+      </div>
+
+      <div class="hdr-pills">
+        <span class="stat-pill pill-streak" title="Daily Streak">🔥 <span id="hdr-streak">1</span></span>
+        <span class="stat-pill pill-gems" title="Gems">💎 <span id="hdr-gems">20</span></span>
+        <span class="stat-pill pill-xp" title="XP Points">⚡ <span id="hdr-xp">0</span></span>
+        <button class="icon-btn" id="speed-btn" onclick="toggleSpeed()" title="Speech Speed (Slow / Normal)">🐇</button>
+        <button class="icon-btn" id="sound-btn" onclick="toggleSound()" title="Sound On / Off">🔊</button>
+      </div>
+    </header>
+
+    <!-- TOASTS -->
+    <div id="toast-box"></div>
+
+    <!-- MODAL OVERLAY -->
+    <div id="modal-root" onclick="if(event.target===this) closeModal()"></div>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content"></main>
+
+    <!-- BOTTOM 5-TAB BAR -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="ico">🏠</span><span class="lbl">Home</span></button>
+      <button class="nav-btn" data-tab="vocab" onclick="switchTab('vocab')"><span class="ico">🎨</span><span class="lbl">Vocab</span></button>
+      <button class="nav-btn" data-tab="verbs" onclick="switchTab('verbs')"><span class="ico">⚡</span><span class="lbl">Verbs</span></button>
+      <button class="nav-btn" data-tab="tenses" onclick="switchTab('tenses')"><span class="ico">📚</span><span class="lbl">Tenses</span></button>
+      <button class="nav-btn" data-tab="translate" onclick="switchTab('translate')"><span class="ico">🎯</span><span class="lbl">Translate</span></button>
+    </nav>
+  </div>
+
+<script>
+/* ============================================================================
+ * 1. STATE, PERSISTENCE, COMPANIONS, RANKS & GAMIFICATION
+ * ==========================================================================*/
+const STORE_KEY = 'fluencyspark_pro_v1';
+
+function getToday() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+const COMPANIONS = [
+  { id: 'owl',       emoji: '🦉', name: 'Ollie Owl',       cost: 0,   msg: 'Hoo-hoo! Let’s learn 5 words and shine in Class 7! 🌟' },
+  { id: 'butterfly', emoji: '🦋', name: 'Bella Butterfly', cost: 30,  msg: 'Spread your wings! Every sentence makes your English fly! ✨' },
+  { id: 'panda',     emoji: '🐼', name: 'Pipo Panda',      cost: 60,  msg: 'Calm and steady! Practice 10 minutes daily & never forget! 💚' },
+  { id: 'unicorn',   emoji: '🦄', name: 'Luna Unicorn',    cost: 100, msg: 'Magical combo power! Hindi ↔ English fluency is yours! 🌈' },
+  { id: 'rocket',    emoji: '🚀', name: 'Astro Rocket',    cost: 150, msg: '3-2-1 Blast off! You are becoming an English Superstar! 🏆' }
+];
+
+const RANKS = [
+  'Word Sprout 🌱',
+  'Sentence Scout 🧭',
+  'Grammar Explorer 🔭',
+  'Verb Ninja 🥷',
+  'Fluency Star 🌟',
+  'English Champion 🏆',
+  'Grammar Legend 👑'
+];
+
+let state = {
+  xp: 0,
+  gems: 20,
+  streak: 1,
+  lastDate: getToday(),
+  combo: 0,
+  bestCombo: 0,
+  blitzHigh: 0,
+  soundOn: true,
+  slowSpeech: false,
+  companion: 'owl',
+  unlockedCompanions: ['owl'],
+  vocabMastery: {}, // id -> 'learning' | 'mastered'
+  verbMastery: {},  // id -> 'learning' | 'mastered'
+  weakQueue: [],    // [{id, type, prompt, answer, hint}]
+  questDate: getToday(),
+  qWords: 0,
+  qTrans: 0,
+  qBlitz: 0,
+  qClaimed: { words: false, trans: false, blitz: false },
+  customVocab: [],
+  customVerbs: []
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+    const t = getToday();
+    if (state.lastDate !== t) {
+      const diff = Math.round((new Date(t) - new Date(state.lastDate)) / 86400000);
+      state.streak = diff === 1 ? state.streak + 1 : 1;
+      state.lastDate = t;
+    }
+    if (state.questDate !== t) {
+      state.questDate = t;
+      state.qWords = 0; state.qTrans = 0; state.qBlitz = 0;
+      state.qClaimed = { words: false, trans: false, blitz: false };
+    }
+    saveState();
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateHeader();
+}
+
+function getLevelInfo() {
+  const level = Math.floor(state.xp / 100) + 1;
+  const into = state.xp % 100;
+  const rank = RANKS[Math.min(RANKS.length - 1, Math.floor((level - 1) / 2))];
+  return { level, into, rank };
+}
+
+function updateHeader() {
+  document.getElementById('hdr-streak').textContent = state.streak;
+  document.getElementById('hdr-gems').textContent = state.gems;
+  document.getElementById('hdr-xp').textContent = state.xp;
+  document.getElementById('sound-btn').textContent = state.soundOn ? '🔊' : '🔇';
+  document.getElementById('speed-btn').textContent = state.slowSpeech ? '🐢' : '🐇';
+}
+
+function awardProgress(baseXp, label = '', useCombo = true) {
+  const prevLvl = getLevelInfo().level;
+  let mult = 1;
+  if (useCombo) {
+    state.combo += 1;
+    if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+    if (state.combo >= 8) mult = 5;
+    else if (state.combo >= 5) mult = 3;
+    else if (state.combo >= 3) mult = 2;
+  }
+  const earned = baseXp * mult;
+  state.xp += earned;
+  const gemGain = mult >= 3 ? 2 : 1;
+  state.gems += gemGain;
+
+  const newLvl = getLevelInfo().level;
+  saveState();
+
+  if (newLvl > prevLvl) {
+    setTimeout(() => {
+      playSfx('fanfare');
+      burstConfetti();
+      showToast(`🎉 LEVEL UP! You reached Level ${newLvl}!`, 'gold');
+    }, 350);
+  }
+  if (label) {
+    const fire = mult > 1 ? ` (${mult}x 🔥)` : '';
+    showToast(`+${earned} XP${fire} • +${gemGain} 💎 ${label}`, 'ok');
+  }
+}
+
+function resetCombo() {
+  state.combo = 0;
+  saveState();
+}
+
+function pushWeak(item) {
+  if (!state.weakQueue.some(w => w.id === item.id)) {
+    state.weakQueue.unshift(item);
+    if (state.weakQueue.length > 40) state.weakQueue.pop();
+    saveState();
+  }
+}
+
+function removeWeak(id) {
+  state.weakQueue = state.weakQueue.filter(w => w.id !== id);
+  saveState();
+}
+
+/* ============================================================================
+ * 2. AUDIO ENGINE (Web Audio API SFX + Bilingual Web Speech API)
+ * ==========================================================================*/
+let actx = null;
+
+function playSfx(type = 'ok') {
+  if (!state.soundOn) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!actx) actx = new Ctx();
+    if (actx.state === 'suspended') actx.resume();
+    const now = actx.currentTime;
+
+    if (type === 'fanfare') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(f, now + i * 0.08);
+        g.gain.setValueAtTime(0.14, now + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.3);
+        o.connect(g); g.connect(actx.destination);
+        o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.32);
+      });
+      return;
+    }
+
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.connect(g); g.connect(actx.destination);
+
+    if (type === 'ok') {
+      const pitchBoost = Math.min(state.combo, 8) * 28;
+      o.type = 'sine';
+      o.frequency.setValueAtTime(520 + pitchBoost, now);
+      o.frequency.setValueAtTime(660 + pitchBoost, now + 0.07);
+      g.gain.setValueAtTime(0.12, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      o.start(now); o.stop(now + 0.26);
+    } else if (type === 'tap') {
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(480, now);
+      g.gain.setValueAtTime(0.045, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      o.start(now); o.stop(now + 0.06);
+    } else {
+      o.type = 'sine';
+      o.frequency.setValueAtTime(200, now);
+      o.frequency.linearRampToValueAtTime(140, now + 0.18);
+      g.gain.setValueAtTime(0.09, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      o.start(now); o.stop(now + 0.21);
+    }
+  } catch (e) {}
+}
+
+function stopAllSpeech() {
+  try {
+    if (window.AndroidTTS && typeof window.AndroidTTS.stop === 'function') {
+      window.AndroidTTS.stop();
+    }
+  } catch (e) {}
+  try {
+    const capTts = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech;
+    if (capTts && typeof capTts.stop === 'function') {
+      capTts.stop().catch(() => {});
+    }
+  } catch (e) {}
+  try {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  } catch (e) {}
+}
+
+function speak(text, lang = 'en') {
+  if (!state.soundOn) {
+    showToast('Sound is muted! Tap 🔇 at top to turn on.', 'info');
+    return;
+  }
+  const cleanText = String(text || '').trim();
+  if (!cleanText) return;
+  const speechRate = state.slowSpeech ? 0.72 : 0.96;
+
+  // Tier 1: Native Android MainActivity JavaScriptInterface (100% offline Android TTS)
+  try {
+    if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+      window.AndroidTTS.speak(cleanText, lang === 'hi' ? 'hi' : 'en', speechRate);
+      return;
+    }
+  } catch (e) {}
+
+  // Tier 2: Capacitor @capacitor-community/text-to-speech Plugin
+  try {
+    const capTts = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech;
+    if (capTts && typeof capTts.speak === 'function') {
+      capTts.stop().catch(() => {}).finally(() => {
+        capTts.speak({
+          text: cleanText,
+          lang: lang === 'hi' ? 'hi-IN' : 'en-IN',
+          rate: speechRate,
+          pitch: 1.03,
+          volume: 1.0,
+          category: 'ambient'
+        }).catch(() => {});
+      });
+      return;
+    }
+  } catch (e) {}
+
+  // Tier 3: Standard Web Speech API (Desktop / Mobile Browser fallback)
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(cleanText);
+    const voices = window.speechSynthesis.getVoices();
+    if (lang === 'hi') {
+      u.lang = 'hi-IN';
+      const v = voices.find(x => x.lang.startsWith('hi'));
+      if (v) u.voice = v;
+    } else {
+      u.lang = 'en-IN';
+      const v = voices.find(x => x.lang === 'en-IN') || voices.find(x => x.lang.startsWith('en'));
+      if (v) u.voice = v;
+    }
+    u.rate = speechRate;
+    u.pitch = 1.03;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  saveState();
+  if (state.soundOn) { playSfx('tap'); showToast('Sound & Audio ON 🔊', 'info'); }
+  else { stopAllSpeech(); showToast('Sound Muted 🔇', 'info'); }
+}
+
+// Unlock Web Audio API on first Android touch so chimes & fanfare never fail
+document.addEventListener('pointerdown', function unlockAndroidAudio() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) {
+      if (!actx) actx = new Ctx();
+      if (actx.state === 'suspended') actx.resume();
+    }
+  } catch (e) {}
+}, { once: true, passive: true });
+
+function toggleSpeed() {
+  state.slowSpeech = !state.slowSpeech;
+  saveState();
+  playSfx('tap');
+  showToast(state.slowSpeech ? '🐢 Slow Audio (0.7x) Active' : '🐇 Normal Audio (1.0x) Active', 'info');
+}
+
+function showToast(msg, kind = 'info') {
+  const box = document.getElementById('toast-box');
+  const el = document.createElement('div');
+  el.className = `toast toast-${kind}`;
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.25s';
+    setTimeout(() => el.remove(), 260);
+  }, 2100);
+}
+
+function burstConfetti() {
+  const cols = ['#6366f1','#ec4899','#10b981','#f59e0b','#0ea5e9','#8b5cf6'];
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti';
+    p.style.background = cols[i % cols.length];
+    p.style.left = `${15 + Math.random() * 70}%`;
+    p.style.top = `${18 + Math.random() * 25}%`;
+    p.style.animationDelay = `${Math.random() * 0.22}s`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1200);
+  }
+}
+
+/* ============================================================================
+ * 3. COMPACT VISUAL VOCABULARY BANK (156 CURATED WORDS + CSV IMPORTER)
+ *    Format: emoji|Word|HindiPron|HindiMeaning|EnglishMeaning|Example|Category
+ * ==========================================================================*/
+const RAW_VOCAB = [
+  // Instructions (14)
+  '🔍|Identify|आइडेंटिफाई|पहचान कीजिए|Recognize and name correctly.|Identify the nouns in this sentence.|Instructions',
+  '✍️|Describe|डिस्क्राइब|वर्णन कीजिए|Write details about something.|Describe the habitat of a polar bear.|Instructions',
+  '⚖️|Compare|कम्पेयर|तुलना कीजिए|Show similarities and differences.|Compare a square and a rectangle.|Instructions',
+  '🌗|Contrast|कान्ट्रास्ट|अंतर स्पष्ट कीजिए|Show clear differences between items.|Contrast solids and liquids.|Instructions',
+  '🔀|Differentiate|डिफ़रेंशिएट|भेद बताइए|Point out differences between two things.|Differentiate between herbivores and carnivores.|Instructions',
+  '📋|Summarize|समराइज़|सारांश लिखिए|Give the main points briefly.|Summarize the second paragraph of the story.|Instructions',
+  '🎨|Illustrate|इलस्ट्रेट|चित्र से समझाएं|Explain using diagrams or examples.|Illustrate the water cycle with a diagram.|Instructions',
+  '✅|Justify|जस्टिफ़ाई|सही ठहराएं|Give valid reasons for your answer.|Justify your answer with clear facts.|Instructions',
+  '🧮|Evaluate|इवेल्युएट|मूल्यांकन कीजिए|Judge or calculate the value.|Evaluate the given mathematical expression.|Instructions',
+  '🗣️|Elaborate|इलैबोरेट|विस्तार से समझाएं|Add more detail and explanation.|Elaborate on the causes of soil erosion.|Instructions',
+  '🗂️|Classify|क्लासिफ़ाई|वर्गीकरण करें|Arrange into groups or classes.|Classify items into solid, liquid, and gas.|Instructions',
+  '🔢|Enumerate|इन्यूमरेट|सूची बनाएं|List out items one by one.|Enumerate three fundamental rights.|Instructions',
+  '🔬|Analyze|ऐनालाइज़|विश्लेषण करें|Examine carefully in detail.|Analyze the poem line by line.|Instructions',
+  '🏁|Conclude|कनक्लूड|निष्कर्ष निकालें|Arrive at a final decision.|Conclude your essay with a strong message.|Instructions',
+
+  // Connectors & Time/Place (20)
+  '☔|Although|ऑलदो|हालाँकि / यद्यपि|Conjunction showing contrast.|Although it rained, we played outside.|Connectors',
+  '🔄|However|हाउएवर|फिर भी / तथापि|Connector showing opposition.|She was tired; however, she finished her homework.|Connectors',
+  '➡️|Therefore|देयरफ़ोर|इसलिए / अतएव|Shows result or conclusion.|She was sick; therefore, she rested.|Connectors',
+  '➕|Moreover|मोरओवर|इसके अलावा|Adds extra supporting information.|The book is fun; moreover, it is very useful.|Connectors',
+  '⚠️|Otherwise|अदरवाइज़|वरना / नहीं तो|Shows an alternative consequence.|Hurry up, otherwise you will miss the bus.|Connectors',
+  '⚡|Suddenly|सडनली|अचानक से|Happening quickly without warning.|Suddenly, all the lights went off.|Connectors',
+  '⏱️|Immediately|इमीडिएटली|तुरंत / फ़ौरन|At once, without any delay.|Call the doctor immediately.|Connectors',
+  '🔁|Frequently|फ़्रीक्वेंटली|बार-बार / अक्सर|Happening many times.|Drink clean water frequently in summer.|Connectors',
+  '💎|Rarely|रेयरली|शायद ही कभी|Not often; very seldom.|It rarely snows in desert regions.|Connectors',
+  '🏆|Eventually|इवेन्चुअली|अंततः / अंत में|In the end, after effort or time.|She practiced daily and eventually won.|Connectors',
+  '⏳|Meanwhile|मीनवाइल|इस दौरान|At the same time.|Mom cooked dinner; meanwhile, I set the table.|Connectors',
+  '⚖️|Whereas|वेअरऐज़|जबकि|In contrast or comparison.|Rohan likes cricket, whereas Priya loves badminton.|Connectors',
+  '🚫|Unless|अनलेस|जब तक नहीं|Except on the condition that.|You cannot pass unless you study.|Connectors',
+  '🕰️|Until|अंटिल|जब तक|Up to the point in time.|Wait here until the rain stops.|Connectors',
+  '💡|Actually|ऐक्चुअली|वास्तव में|In truth or reality.|Actually, English grammar is very logical.|Connectors',
+  '🎲|Probably|प्रॉबेबली|शायद / संभवतः|Very likely to happen.|It will probably rain this evening.|Connectors',
+  '⭐|Especially|एस्पेशली|विशेष रूप से|More than others; particularly.|I love fruits, especially sweet mangoes.|Connectors',
+  '🔀|Instead|इन्स्टेड|के बजाय|As an alternative or substitute.|Drink fresh juice instead of soda.|Connectors',
+  '🔗|Because|बिकॉज़|क्योंकि|For the reason that.|I carried an umbrella because it was cloudy.|Connectors',
+  '🤝|Together|टुगेदर|साथ में|With one another.|We study together every evening.|Connectors',
+
+  // Everyday & Character (36)
+  '☀️|Always|ऑलवेज़|हमेशा|At all times.|Always speak the truth.|Everyday',
+  '🙅|Never|नेवर|कभी नहीं|Not at any time.|Never hurt innocent animals.|Everyday',
+  '🦁|Brave|ब्रेव|बहादुर / साहसी|Ready to face danger.|The brave girl saved the puppy.|Everyday',
+  '🙏|Polite|पोलाइट|विनम्र / सभ्य|Having kind, respectful manners.|Be polite to your teachers and elders.|Everyday',
+  '🤫|Quiet|क्वाइट|शांत / चुप|Making little or no noise.|Keep quiet inside the school library.|Everyday',
+  '🏋️|Heavy|हेवी|भारी|Of great weight.|This school bag is very heavy.|Everyday',
+  '🪶|Light|लाइट|हल्का|Of very little weight.|Bird feathers are very light.|Everyday',
+  '✨|Bright|ब्राइट|चमकदार / तेज़|Full of light or very smart.|The morning sun is bright today.|Everyday',
+  '🦊|Clever|क्लेवर|चतुर / समझदार|Quick to learn and solve.|The clever fox found a way out.|Everyday',
+  '💎|Honest|ऑनेस्ट|ईमानदार|Always telling the truth.|An honest student earns everyone’s trust.|Everyday',
+  '🛡️|Protect|प्रोटेक्ट|रक्षा करना|Keep safe from harm.|Trees protect soil from erosion.|Everyday',
+  '🍱|Sharing|शेयरिंग|बाँटना|Giving a part to others.|Sharing lunch with friends is a good habit.|Everyday',
+  '👥|Gather|गैदर|इकट्ठा होना|Come together in one place.|Students gather in the assembly hall.|Everyday',
+  '🧹|Tidy|टाइडी|साफ़-सुथरा|Neat and well organized.|Keep your study desk tidy.|Everyday',
+  '🐘|Giant|जायंट|विशालकाय|Extremely large in size.|An elephant is a giant land animal.|Everyday',
+  '🐜|Tiny|टाइनी|बहुत छोटा|Very small in size.|Ants are tiny but hardworking insects.|Everyday',
+  '🌸|Pleasant|प्लेज़ेंट|सुहावना|Giving a happy, nice feeling.|The evening breeze is very pleasant.|Everyday',
+  '🧐|Curious|क्यूरियस|जिज्ञासु|Eager to know and learn.|Curious minds ask great questions.|Everyday',
+  '🦸|Courageous|करेजस|साहसी|Full of courage and bravery.|The courageous firefighter rescued the cat.|Everyday',
+  '😊|Cheerful|चियरफुल|प्रसन्न / हँसमुख|Noticeably happy and bright.|Her cheerful smile lit up the room.|Everyday',
+  '⏰|Punctual|पंक्चुअल|समय का पाबंद|Always arriving on time.|Being punctual shows good discipline.|Everyday',
+  '💖|Sincere|सिंसियर|सच्चा / ईमानदार|Genuine and serious in effort.|She made a sincere effort to improve.|Everyday',
+  '🎯|Responsible|रिस्पॉन्सिबल|ज़िम्मेदार|Reliable and doing one’s duty.|A responsible student finishes homework on time.|Everyday',
+  '💪|Confident|कॉन्फिडेंट|आत्मविश्वासी|Feeling sure of your abilities.|Daily speaking makes you confident in English.|Everyday',
+  '🦅|Independent|इंडिपेंडेंट|आत्मनिर्भर|Able to work on your own.|She is an independent learner.|Everyday',
+  '🖌️|Creative|क्रिएटिव|रचनात्मक|Full of original ideas.|She drew a creative science poster.|Everyday',
+  '💐|Grateful|ग्रेटफुल|कृतज्ञ / आभारी|Feeling and showing thanks.|I am grateful for my parents’ support.|Everyday',
+  '🧘|Patient|पेशेंट|धैर्यवान|Able to wait calmly.|Good teachers are always patient.|Everyday',
+  '🕊️|Humble|हंबल|विनम्र|Modest and not proud.|Even after winning, she stayed humble.|Everyday',
+  '🐕|Loyal|लॉयल|वफ़ादार|Faithful and supportive.|A dog is a loyal friend.|Everyday',
+  '🎁|Generous|जेनरस|उदार / दानी|Willing to give and share.|The generous king helped the villagers.|Everyday',
+  '👶|Innocent|इनोसेंट|मासूम / निर्दोष|Pure and not guilty.|The innocent child smiled sweetly.|Everyday',
+  '🌷|Gentle|जेंटल|कोमल / सौम्य|Kind, soft, and calm.|Speak in a gentle voice.|Everyday',
+  '🫡|Obedient|ओबीडिएंट|आज्ञाकारी|Willing to follow rules.|The obedient student followed all instructions.|Everyday',
+  '🙌|Respectful|रिस्पेक्टफुल|सम्मानजनक|Showing politeness and respect.|Always be respectful toward grandparents.|Everyday',
+  '🤝|Helpful|हेल्पफुल|मददगार|Ready to give help.|My classmate is very helpful.|Everyday',
+
+  // Story & Academic (34)
+  '😟|Anxious|एंक्शस|चिंताग्रस्त|Feeling worried or nervous.|She felt anxious before the exam results.|Story & Academic',
+  '😴|Exhausted|इग्ज़ॉस्टेड|बहुत थका हुआ|Extremely tired.|After sports practice, I felt exhausted.|Story & Academic',
+  '🐒|Mischievous|मिसचिवस|नटखट / शरारती|Playfully naughty.|The mischievous monkey took the banana.|Story & Academic',
+  '👑|Precious|प्रेशस|कीमती / बहुमूल्य|Of great value.|Time is our most precious gift.|Story & Academic',
+  '📣|Encourage|एनकरेज|प्रोत्साहित करना|Give confidence and support.|Parents encourage us to do our best.|Story & Academic',
+  '🔭|Discover|डिस्कवर|खोज निकालना|Find something new.|Scientists discover new planets in space.|Story & Academic',
+  '🎩|Disappear|डिसएपियर|गायब हो जाना|Go out of sight.|The magician made the coin disappear.|Story & Academic',
+  '😠|Furious|फ्यूरियस|अत्यंत क्रोधित|Extremely angry.|The farmer was furious at the storm.|Story & Academic',
+  '🎆|Splendid|स्प्लेंडिड|शानदार / भव्य|Magnificent and impressive.|We saw a splendid fireworks show.|Story & Academic',
+  '🐴|Stubborn|स्टबर्न|ज़िद्दी / हठी|Refusing to change one’s mind.|The stubborn donkey refused to move.|Story & Academic',
+  '🐇|Timid|टिमिड|डरपोक / शर्मीला|Easily frightened; shy.|Rabbits are timid little creatures.|Story & Academic',
+  '🦉|Wisdom|विज़डम|बुद्धिमत्ता|Deep knowledge and good judgment.|Birbal was famous for his wisdom.|Story & Academic',
+  '🎯|Accurate|एक्यूरेट|सटीक / शुद्ध|Completely correct in detail.|Give an accurate answer to the sum.|Story & Academic',
+  '🏛️|Ancient|एंशिएंट|प्राचीन / पुराना|From the very distant past.|Egyptians built ancient pyramids.|Story & Academic',
+  '💧|Essential|इसेन्शियल|अत्यावश्यक|Absolutely necessary.|Clean water is essential for life.|Story & Academic',
+  '🥂|Fragile|फ़्रैजाइल|नाज़ुक|Easily broken or damaged.|Handle glass carefully; it is fragile.|Story & Academic',
+  '🚧|Obstacle|आब्स्टैकल|बाधा / रुकावट|Something that blocks your way.|Hard work overcomes every obstacle.|Story & Academic',
+  '🏠|Permanent|परमानेंट|स्थायी / पक्का|Lasting for a long time.|Permanent teeth replace milk teeth.|Story & Academic',
+  '🧺|Sufficient|सफ़िशिएंट|पर्याप्त / काफ़ी|Enough for what is needed.|There is sufficient food for everyone.|Story & Academic',
+  '⛺|Temporary|टैम्परेरी|अस्थायी|Lasting only a short time.|A camping tent is a temporary shelter.|Story & Academic',
+  '🌳|Abundant|अबंडेंट|प्रचुर मात्रा में|Existing in large amounts.|Rainforests have abundant wildlife.|Story & Academic',
+  '🚦|Cautious|कॉशस|सतर्क / सावधान|Careful to avoid danger.|Be cautious while crossing the road.|Story & Academic',
+  '📉|Deteriorate|डिटीरियोरेट|बिगड़ना|Become worse over time.|Food will deteriorate without a fridge.|Story & Academic',
+  '⚡|Efficient|इफ़िशिएंट|कार्यकुशल|Working well without waste.|Solar panels are efficient energy sources.|Story & Academic',
+  '🌅|Inevitable|इनेविटेबल|अपरिहार्य|Certain to happen.|Change is an inevitable part of life.|Story & Academic',
+  '🔎|Meticulous|मेटिक्यूलस|अति-सावधान|Very careful about details.|She takes meticulous notes in class.|Story & Academic',
+  '😬|Reluctant|रिलक्टेंट|अनिच्छुक|Unwilling and hesitant.|He was reluctant to jump into cold water.|Story & Academic',
+  '🐣|Vulnerable|वल्नरेबल|असुरक्षित|Easily harmed or hurt.|Small chicks are vulnerable to eagles.|Story & Academic',
+  '🏆|Accomplish|अकाम्प्लिश|पूरा करना|Achieve successfully.|With daily practice, you can accomplish any goal.|Story & Academic',
+  '🤲|Benevolent|बिनेवोलेंट|परोपकारी / दयालु|Kind and generous.|The benevolent lady donated books to school.|Story & Academic',
+  '🧠|Comprehend|काम्प्रिहेंड|पूर्ण रूप से समझना|Understand completely.|Read slowly to comprehend the passage.|Story & Academic',
+  '📚|Diligence|डिलिजेंस|लगन / परिश्रम|Steady, careful hard work.|Her top rank is the result of diligence.|Story & Academic',
+  '🌺|Flourish|फ़्लरिश|फलना-फूलना|Grow healthy and strong.|Plants flourish in rich fertile soil.|Story & Academic',
+  '🔥|Perseverance|पर्सिवियरेंस|दृढ़ता / अटूट प्रयास|Never giving up despite difficulty.|Her perseverance helped her win the gold medal.|Story & Academic',
+  '🎉|Enthusiastic|एन्थूज़ियास्टिक|उत्साही|Full of excitement and interest.|Students were enthusiastic about the science fair.|Story & Academic',
+  '🏔️|Breathtaking|ब्रैथटेकिंग|अति-सुंदर|Amazingly beautiful.|The view from the hill was breathtaking.|Story & Academic',
+  '🎭|Versatile|वर्सटाइल|बहुमुखी|Good at many different things.|Computers are versatile learning tools.|Story & Academic',
+  '🏅|Overcome|ओवरकम|काबू पाना|Succeed in defeating a problem.|Practice helps overcome stage fear.|Story & Academic',
+
+  // Math & Science (28)
+  '🔼|Numerator|न्यूमरेटर|अंश (ऊपर की संख्या)|Top number in a fraction.|In 3/4, 3 is the numerator.|Math & Science',
+  '🔽|Denominator|डिनोमिनेटर|हर (नीचे की संख्या)|Bottom number in a fraction.|In 3/4, 4 is the denominator.|Math & Science',
+  '➗|Quotient|क्वोशन्ट|भागफल|Result of division.|20 divided by 4 gives a quotient of 5.|Math & Science',
+  '➖|Remainder|रिमाइंडर|शेषफल|Amount left after division.|10 divided by 3 leaves a remainder of 1.|Math & Science',
+  '📐|Perimeter|पेरिमीटर|परिमाप|Total distance around a 2D shape.|Add all four sides to find the perimeter.|Math & Science',
+  '🟦|Area|एरिया|क्षेत्रफल|Space inside a 2D shape.|Area of a rectangle equals length times breadth.|Math & Science',
+  '🧊|Volume|वॉल्यूम|आयतन|Space inside a 3D object.|The tank holds a large volume of water.|Math & Science',
+  '🔢|Factor|फ़ैक्टर|गुणनखंड|Number that divides another evenly.|2 and 3 are factors of 6.|Math & Science',
+  '✖️|Multiple|मल्टीपल|गुणज|Product of a number and an integer.|5, 10, and 15 are multiples of 5.|Math & Science',
+  '📊|Average|ऐवरेज|औसत|Sum divided by total count.|Her average test score was 92 percent.|Math & Science',
+  '🔘|Decimal|डेसिमल|दशमलव|Number using a decimal point.|0.5 is the decimal form of 1/2.|Math & Science',
+  '📏|Angle|ऐंगल|कोण|Space between two meeting lines.|A right angle measures 90 degrees.|Math & Science',
+  '🦋|Symmetry|सिमेट्री|सममिति|Exact matching halves.|Butterfly wings show perfect symmetry.|Math & Science',
+  '🍕|Fraction|फ़्रैक्शन|भिन्न|Part of a whole.|One slice of pizza is a fraction.|Math & Science',
+  '🌿|Photosynthesis|फ़ोटोसिंथेसिस|प्रकाश-संश्लेषण|How green plants make food.|Plants need sunlight for photosynthesis.|Math & Science',
+  '🌱|Germination|जर्मिनेशन|अंकुरण|Sprouting of a seed into a plant.|Warmth and water trigger seed germination.|Math & Science',
+  '♨️|Evaporation|इवपोरेशन|वाष्पीकरण|Liquid turning into vapor.|Sun heat causes evaporation of lake water.|Math & Science',
+  '☁️|Condensation|कान्डन्सेशन|संघनन|Vapor cooling into droplets.|Condensation forms clouds in the sky.|Math & Science',
+  '🌧️|Precipitation|प्रेसिपिटेशन|वर्षण|Rain, snow, or hail falling.|Rain is the most common precipitation.|Math & Science',
+  '🍽️|Digestion|डाइजेशन|पाचन|Breaking down food in the body.|Digestion starts right in the mouth.|Math & Science',
+  '❤️|Circulation|सरक्यूलेशन|रक्त संचार|Flow of blood in the body.|Exercise improves blood circulation.|Math & Science',
+  '🫁|Respiration|रेस्पिरेशन|श्वसन क्रिया|Breathing in oxygen to get energy.|Lungs are vital organs for respiration.|Math & Science',
+  '🏞️|Habitat|हैबिटैट|प्राकृतिक आवास|Natural home of a living thing.|The forest is a tiger’s natural habitat.|Math & Science',
+  '🐪|Adaptation|ऐडैप्टेशन|अनुकूलन|Feature helping survival in nature.|A camel’s hump is a desert adaptation.|Math & Science',
+  '🐄|Herbivore|हर्बिवोर|शाकाहारी जीव|Animal that eats only plants.|Cows and deer are herbivores.|Math & Science',
+  '🐯|Carnivore|कार्निवोर|मांसाहारी जीव|Animal that eats other animals.|Lions and tigers are carnivores.|Math & Science',
+  '🐻|Omnivore|आम्निवोर|सर्वाहारी जीव|Animal eating both plants and meat.|Bears and humans are omnivores.|Math & Science',
+  '🍎|Gravity|ग्रैविटी|गुरुत्वाकर्षण|Force pulling objects toward Earth.|Gravity makes apples fall downward.|Math & Science',
+  '👟|Friction|फ़्रिक्शन|घर्षण बल|Force opposing sliding motion.|Friction stops us from slipping while walking.|Math & Science',
+
+  // Social & Tech (24)
+  '🌍|Equator|इक्वेटर|भूमध्य रेखा|Imaginary middle line on Earth.|Countries near the equator are warm.|Social & Tech',
+  '🌐|Latitude|लैटिट्यूड|अक्षांश रेखाएँ|Horizontal lines on a globe.|Latitude measures distance from the equator.|Social & Tech',
+  '🧭|Longitude|लॉन्गिट्यूड|देशांतर रेखाएँ|Vertical lines from pole to pole.|Longitude helps calculate time zones.|Social & Tech',
+  '🌗|Hemisphere|हेमिस्फियर|गोलार्ध|Half of the Earth.|India lies in the Northern Hemisphere.|Social & Tech',
+  '🗺️|Continent|कान्टिनेंट|महाद्वीप|One of seven large landmasses.|Asia is the largest continent.|Social & Tech',
+  '🏖️|Peninsula|पेनिनसुला|प्रायद्वीप|Land surrounded by water on 3 sides.|Southern India is a huge peninsula.|Social & Tech',
+  '⛰️|Plateau|प्लैटो|पठार|Flat elevated highland.|The Deccan Plateau lies in South India.|Social & Tech',
+  '🌤️|Atmosphere|एटमास्फियर|वायुमंडल|Layer of gases around Earth.|The atmosphere protects us from harmful rays.|Social & Tech',
+  '🌦️|Climate|क्लाइमेट|जलवायु|Average weather over many years.|Deserts have a hot and dry climate.|Social & Tech',
+  '🌲|Conservation|कान्सर्वेशन|संरक्षण|Saving and protecting nature.|Water conservation is everyone’s duty.|Social & Tech',
+  '🗳️|Democracy|डिमाक्रेसी|लोकतंत्र|Rule by elected citizens.|India is the largest democracy in the world.|Social & Tech',
+  '👑|Monarchy|मानार्की|राजतंत्र|Rule by a king or queen.|Ancient kingdoms followed monarchy.|Social & Tech',
+  '📜|Constitution|कान्स्टिट्यूशन|संविधान|Supreme law book of a nation.|Our Constitution gives equal rights to all.|Social & Tech',
+  '🕌|Heritage|हेरिटेज|विरासत / धरोहर|Valuable traditions from the past.|Classical dance is part of our heritage.|Social & Tech',
+  '🏺|Civilization|सिविलाइज़ेशन|सभ्यता|Advanced ancient human society.|Harappa was an ancient urban civilization.|Social & Tech',
+  '⚖️|Judiciary|जूडिशियरी|न्यायपालिका|System of courts and judges.|The judiciary protects citizens’ rights.|Social & Tech',
+  '🏛️|Parliament|पारलियामेंट|संसद|Law-making assembly of a country.|Laws are debated in Parliament.|Social & Tech',
+  '🪪|Citizen|सिटिज़न|नागरिक|Legal member of a country.|Every good citizen obeys traffic rules.|Social & Tech',
+  '🖥️|Hardware|हार्डवेयर|भौतिक भाग|Touchable computer parts.|Keyboard and mouse are computer hardware.|Social & Tech',
+  '📱|Software|साफ़्टवेयर|कंप्यूटर प्रोग्राम|Programs running on a device.|Apps and games are types of software.|Social & Tech',
+  '🧩|Algorithm|ऐल्गरिदम|चरणबद्ध नियम|Step-by-step problem solution.|Follow the algorithm to write clean code.|Social & Tech',
+  '🌐|Browser|ब्राउज़र|ब्राउज़र ऐप|App used to view websites.|Chrome is a popular web browser.|Social & Tech',
+  '🧠|Processor|प्रोसेसर|कंप्यूटर का दिमाग|Chip that processes all data.|The CPU is the processor of a computer.|Social & Tech',
+  '🔒|Cyber Safety|साइबर सेफ़्टी|इंटरनेट सुरक्षा|Rules for staying safe online.|Never share your password for cyber safety.|Social & Tech'
+];
+
+function getVocabList() {
+  const base = RAW_VOCAB.map((line, i) => {
+    const [emoji, word, pron, hi, en, ex, cat] = line.split('|');
+    return { id: `v${i + 1}`, emoji, word, pron, hi, en, ex, cat };
+  });
+  return [...base, ...state.customVocab];
+}
+
+/* ============================================================================
+ * 4. COMPACT DAILY-USE & CLASS 7 VERBS BANK (155 VERBS + CSV IMPORTER)
+ *    Format: emoji|V1|V2|V3|Ving|Hindi|Category|Type(R/I)
+ * ==========================================================================*/
+const RAW_VERBS = [
+  // Daily Routine (25)
+  '🚶|Go|Went|Gone|Going|जाना|Daily Routine|I',
+  '🏃|Come|Came|Come|Coming|आना|Daily Routine|I',
+  '🍽️|Eat|Ate|Eaten|Eating|खाना|Daily Routine|I',
+  '🥛|Drink|Drank|Drunk|Drinking|पीना|Daily Routine|I',
+  '😴|Sleep|Slept|Slept|Sleeping|सोना|Daily Routine|I',
+  '⏰|Wake|Woke|Woken|Waking|जागना|Daily Routine|I',
+  '🪥|Brush|Brushed|Brushed|Brushing|दाँत साफ़ करना|Daily Routine|R',
+  '🚿|Bathe|Bathed|Bathed|Bathing|नहाना|Daily Routine|R',
+  '👗|Wear|Wore|Worn|Wearing|पहनना|Daily Routine|I',
+  '💇|Comb|Combed|Combed|Combing|बाल संवारना|Daily Routine|R',
+  '🧼|Wash|Washed|Washed|Washing|धोना|Daily Routine|R',
+  '🧹|Clean|Cleaned|Cleaned|Cleaning|सफ़ाई करना|Daily Routine|R',
+  '🪑|Sit|Sat|Sat|Sitting|बैठना|Daily Routine|I',
+  '🧍|Stand|Stood|Stood|Standing|खड़ा होना|Daily Routine|I',
+  '🚶‍♀️|Walk|Walked|Walked|Walking|टहलना|Daily Routine|R',
+  '🛋️|Rest|Rested|Rested|Resting|आराम करना|Daily Routine|R',
+  '🎒|Pack|Packed|Packed|Packing|सामान बाँधना|Daily Routine|R',
+  '🏠|Return|Returned|Returned|Returning|लौटना|Daily Routine|R',
+  '🚪|Open|Opened|Opened|Opening|खोलना|Daily Routine|R',
+  '🔒|Close|Closed|Closed|Closing|बंद करना|Daily Routine|R',
+  '⏳|Wait|Waited|Waited|Waiting|इंतज़ार करना|Daily Routine|R',
+  '▶️|Start|Started|Started|Starting|शुरू करना|Daily Routine|R',
+  '⏹️|Stop|Stopped|Stopped|Stopping|रुकना|Daily Routine|R',
+  '✅|Finish|Finished|Finished|Finishing|समाप्त करना|Daily Routine|R',
+  '📦|Keep|Kept|Kept|Keeping|रखना|Daily Routine|I',
+
+  // School & Study (22)
+  '📖|Read|Read|Read|Reading|पढ़ना|School & Study|I',
+  '✍️|Write|Wrote|Written|Writing|लिखना|School & Study|I',
+  '📚|Study|Studied|Studied|Studying|अध्ययन करना|School & Study|R',
+  '🎓|Learn|Learnt|Learnt|Learning|सीखना|School & Study|I',
+  '👩‍🏫|Teach|Taught|Taught|Teaching|पढ़ाना|School & Study|I',
+  '🧠|Memorize|Memorized|Memorized|Memorizing|याद करना|School & Study|R',
+  '🔄|Revise|Revised|Revised|Revising|दोहराना|School & Study|R',
+  '🧮|Solve|Solved|Solved|Solving|हल करना|School & Study|R',
+  '🔢|Count|Counted|Counted|Counting|गिनना|School & Study|R',
+  '🎨|Draw|Drew|Drawn|Drawing|चित्र बनाना|School & Study|I',
+  '🖌️|Paint|Painted|Painted|Painting|रंग भरना|School & Study|R',
+  '📏|Measure|Measured|Measured|Measuring|मापना|School & Study|R',
+  '📝|Copy|Copied|Copied|Copying|लिखना / नकल करना|School & Study|R',
+  '🧽|Erase|Erased|Erased|Erasing|मिटाना|School & Study|R',
+  '✏️|Sharpen|Sharpened|Sharpened|Sharpening|पेंसिल छीलना|School & Study|R',
+  '🏫|Attend|Attended|Attended|Attending|उपस्थित होना|School & Study|R',
+  '📤|Submit|Submitted|Submitted|Submitting|जमा करना|School & Study|R',
+  '💬|Explain|Explained|Explained|Explaining|समझाना|School & Study|R',
+  '🌐|Translate|Translated|Translated|Translating|अनुवाद करना|School & Study|R',
+  '🔤|Spell|Spelt|Spelt|Spelling|वर्तनी लिखना|School & Study|I',
+  '🏆|Pass|Passed|Passed|Passing|पास होना|School & Study|R',
+  '📈|Improve|Improved|Improved|Improving|सुधार करना|School & Study|R',
+
+  // Communication (20)
+  '🗣️|Speak|Spoke|Spoken|Speaking|बोलना|Communication|I',
+  '💬|Talk|Talked|Talked|Talking|बात करना|Communication|R',
+  '📢|Tell|Told|Told|Telling|बताना|Communication|I',
+  '🗨️|Say|Said|Said|Saying|कहना|Communication|I',
+  '👂|Listen|Listened|Listened|Listening|सुनना|Communication|R',
+  '🔊|Hear|Heard|Heard|Hearing|सुनाई देना|Communication|I',
+  '❓|Ask|Asked|Asked|Asking|पूछना|Communication|R',
+  '💡|Answer|Answered|Answered|Answering|उत्तर देना|Communication|R',
+  '😂|Laugh|Laughed|Laughed|Laughing|हँसना|Communication|R',
+  '😊|Smile|Smiled|Smiled|Smiling|मुस्कुराना|Communication|R',
+  '😢|Cry|Cried|Cried|Crying|रोना|Communication|R',
+  '🎤|Sing|Sang|Sung|Singing|गाना|Communication|I',
+  '📣|Shout|Shouted|Shouted|Shouting|चिल्लाना|Communication|R',
+  '🤫|Whisper|Whispered|Whispered|Whispering|फुसफुसाना|Communication|R',
+  '👏|Praise|Praised|Praised|Praising|प्रशंसा करना|Communication|R',
+  '🙏|Request|Requested|Requested|Requesting|निवेदन करना|Communication|R',
+  '😔|Apologize|Apologized|Apologized|Apologizing|माफ़ी माँगना|Communication|R',
+  '💌|Invite|Invited|Invited|Inviting|निमंत्रण देना|Communication|R',
+  '💡|Suggest|Suggested|Suggested|Suggesting|सुझाव देना|Communication|R',
+  '⚠️|Warn|Warned|Warned|Warning|चेतावनी देना|Communication|R',
+
+  // Sports & Motion (22)
+  '🏃‍♀️|Run|Ran|Run|Running|दौड़ना|Sports & Motion|I',
+  '🤸|Jump|Jumped|Jumped|Jumping|कूदना|Sports & Motion|R',
+  '🏸|Play|Played|Played|Playing|खेलना|Sports & Motion|R',
+  '🏊‍♀️|Swim|Swam|Swum|Swimming|तैरना|Sports & Motion|I',
+  '🦅|Fly|Flew|Flown|Flying|उड़ना|Sports & Motion|I',
+  '🧗|Climb|Climbed|Climbed|Climbing|चढ़ना|Sports & Motion|R',
+  '💃|Dance|Danced|Danced|Dancing|नृत्य करना|Sports & Motion|R',
+  '⚾|Throw|Threw|Thrown|Throwing|फेंकना|Sports & Motion|I',
+  '🧤|Catch|Caught|Caught|Catching|पकड़ना|Sports & Motion|I',
+  '⚽|Kick|Kicked|Kicked|Kicking|लात मारना|Sports & Motion|R',
+  '🏏|Hit|Hit|Hit|Hitting|मारना|Sports & Motion|I',
+  '🪢|Pull|Pulled|Pulled|Pulling|खींचना|Sports & Motion|R',
+  '👐|Push|Pushed|Pushed|Pushing|धकेलना|Sports & Motion|R',
+  '🏋️|Lift|Lifted|Lifted|Lifting|उठाना|Sports & Motion|R',
+  '🍂|Fall|Fell|Fallen|Falling|गिरना|Sports & Motion|I',
+  '🛝|Slide|Slid|Slid|Sliding|फिसलना|Sports & Motion|I',
+  '🙇|Bend|Bent|Bent|Bending|झुकना|Sports & Motion|I',
+  '🚲|Ride|Rode|Ridden|Riding|सवारी करना|Sports & Motion|I',
+  '🚗|Drive|Drove|Driven|Driving|गाड़ी चलाना|Sports & Motion|I',
+  '🏅|Win|Won|Won|Winning|जीतना|Sports & Motion|I',
+  '😞|Lose|Lost|Lost|Losing|हारना / खोना|Sports & Motion|I',
+  '🏁|Race|Raced|Raced|Racing|दौड़ लगाना|Sports & Motion|R',
+
+  // Thinking & Feelings (20)
+  '🤔|Think|Thought|Thought|Thinking|सोचना|Thinking & Feelings|I',
+  '💡|Know|Knew|Known|Knowing|जानना|Thinking & Feelings|I',
+  '🧩|Understand|Understood|Understood|Understanding|समझना|Thinking & Feelings|I',
+  '📌|Remember|Remembered|Remembered| Remembering|याद रखना|Thinking & Feelings|R',
+  '🌫️|Forget|Forgot|Forgotten|Forgetting|भूलना|Thinking & Feelings|I',
+  '❤️|Love|Loved|Loved|Loving|प्रेम करना|Thinking & Feelings|R',
+  '👍|Like|Liked|Liked|Liking|पसंद करना|Thinking & Feelings|R',
+  '🤝|Believe|Believed|Believed|Believing|विश्वास करना|Thinking & Feelings|R',
+  '🌈|Hope|Hoped|Hoped|Hoping|आशा करना|Thinking & Feelings|R',
+  '💭|Imagine|Imagined|Imagined|Imagining|कल्पना करना|Thinking & Feelings|R',
+  '🌙|Dream|Dreamt|Dreamt|Dreaming|सपना देखना|Thinking & Feelings|I',
+  '⚖️|Decide|Decided|Decided|Deciding|निर्णय लेना|Thinking & Feelings|R',
+  '✅|Choose|Chose|Chosen|Choosing|चुनना|Thinking & Feelings|I',
+  '💗|Feel|Felt|Felt|Feeling|महसूस करना|Thinking & Feelings|I',
+  '👀|See|Saw|Seen|Seeing|देखना|Thinking & Feelings|I',
+  '📺|Watch|Watched|Watched|Watching|ध्यान से देखना|Thinking & Feelings|R',
+  '🔎|Look|Looked|Looked|Looking|देखना|Thinking & Feelings|R',
+  '🌺|Smell|Smelt|Smelt|Smelling|सूँघना|Thinking & Feelings|I',
+  '🍓|Taste|Tasted|Tasted|Tasting|चखना|Thinking & Feelings|R',
+  '🤩|Enjoy|Enjoyed|Enjoyed|Enjoying|आनंद लेना|Thinking & Feelings|R',
+
+  // Home & Kitchen (18)
+  '🍳|Cook|Cooked|Cooked|Cooking|पकाना|Home & Kitchen|R',
+  '🫖|Boil|Boiled|Boiled|Boiling|उबालना|Home & Kitchen|R',
+  '🍟|Fry|Fried|Fried|Frying|तलना|Home & Kitchen|R',
+  '🔪|Cut|Cut|Cut|Cutting|काटना|Home & Kitchen|I',
+  '🥕|Chop|Chopped|Chopped|Chopping|बारीक काटना|Home & Kitchen|R',
+  '🍌|Peel|Peeled|Peeled|Peeling|छीलना|Home & Kitchen|R',
+  '🥣|Mix|Mixed|Mixed|Mixing|मिलाना|Home & Kitchen|R',
+  '🫗|Pour|Poured|Poured|Pouring|उंडेलना|Home & Kitchen|R',
+  '🧹|Sweep|Swept|Swept|Sweeping|झाड़ू लगाना|Home & Kitchen|I',
+  '🪣|Mop|Mopped|Mopped|Mopping|पोछा लगाना|Home & Kitchen|R',
+  '👕|Iron|Ironed|Ironed|Ironing|कपड़े प्रेस करना|Home & Kitchen|R',
+  '🧵|Sew|Sewed|Sewn|Sewing|सिलाई करना|Home & Kitchen|I',
+  '🪴|Water|Watered|Watered|Watering|पौधों को पानी देना|Home & Kitchen|R',
+  '🔧|Repair|Repaired|Repaired|Repairing|मरम्मत करना|Home & Kitchen|R',
+  '🎀|Decorate|Decorated|Decorated|Decorating|सजाना|Home & Kitchen|R',
+  '📂|Arrange|Arranged|Arranged|Arranging|व्यवस्थित करना|Home & Kitchen|R',
+  '🧺|Fold|Folded|Folded|Folding|तह लगाना|Home & Kitchen|R',
+  '🛠️|Make|Made|Made|Making|बनाना|Home & Kitchen|I',
+
+  // Social & Behavior (15)
+  '🤝|Help|Helped|Helped|Helping|मदद करना|Social & Behavior|R',
+  '🍱|Share|Shared|Shared|Sharing|बाँटना|Social & Behavior|R',
+  '🙏|Respect|Respected|Respected|Respecting|आदर करना|Social & Behavior|R',
+  '🫡|Obey|Obeyed|Obeyed|Obeying|आज्ञा मानना|Social & Behavior|R',
+  '🕊️|Forgive|Forgave|Forgiven|Forgiving|क्षमा करना|Social & Behavior|I',
+  '🎁|Give|Gave|Given|Giving|देना|Social & Behavior|I',
+  '🤲|Take|Took|Taken|Taking|लेना|Social & Behavior|I',
+  '🛍️|Buy|Bought|Bought|Buying|खरीदना|Social & Behavior|I',
+  '🏪|Sell|Sold|Sold|Selling|बेचना|Social & Behavior|I',
+  '💳|Pay|Paid|Paid|Paying|भुगतान करना|Social & Behavior|I',
+  '📦|Bring|Brought|Brought|Bringing|लाना|Social & Behavior|I',
+  '📩|Send|Sent|Sent|Sending|भेजना|Social & Behavior|I',
+  '🎉|Celebrate|Celebrated|Celebrated|Celebrating|उत्सव मनाना|Social & Behavior|R',
+  '🤗|Hug|Hugged|Hugged|Hugging|गले लगाना|Social & Behavior|R',
+  '🛟|Save|Saved|Saved|Saving|बचाना|Social & Behavior|R',
+
+  // Science & Academic (13)
+  '🔭|Discover|Discovered|Discovered|Discovering|खोज करना|Science & Academic|R',
+  '💡|Invent|Invented|Invented|Inventing|आविष्कार करना|Science & Academic|R',
+  '🌱|Grow|Grew|Grown|Growing|बढ़ना / उगना|Science & Academic|I',
+  '✨|Shine|Shone|Shone|Shining|चमकना|Science & Academic|I',
+  '🌊|Spread|Spread|Spread|Spreading|फैलाना|Science & Academic|I',
+  '🏗️|Build|Built|Built|Building|निर्माण करना|Science & Academic|I',
+  '💔|Break|Broke|Broken|Breaking|तोड़ना|Science & Academic|I',
+  '🔍|Find|Found|Found|Finding|ढूँढना|Science & Academic|I',
+  '🚀|Begin|Began|Begun|Beginning|आरंभ करना|Science & Academic|I',
+  '🔄|Change|Changed|Changed|Changing|बदलना|Science & Academic|R',
+  '🎯|Achieve|Achieved|Achieved|Achieving|हासिल करना|Science & Academic|R',
+  '🧪|Observe|Observed|Observed|Observing|अवलोकन करना|Science & Academic|R',
+  '🛡️|Protect|Protected|Protected|Protecting|रक्षा करना|Science & Academic|R'
+];
+
+function getVerbList() {
+  const base = RAW_VERBS.map((line, i) => {
+    const [emoji, v1, v2, v3, ving, hi, cat, t] = line.split('|');
+    return {
+      id: `vb${i + 1}`,
+      emoji: emoji.trim(),
+      v1: v1.trim(),
+      v2: v2.trim(),
+      v3: v3.trim(),
+      ving: ving.trim(),
+      hi: hi.trim(),
+      cat: cat.trim(),
+      type: t.trim() === 'I' ? 'Irregular' : 'Regular'
+    };
+  });
+  return [...base, ...state.customVerbs];
+}
+
+/* ============================================================================
+ * 5. ALL 12 TENSES & GRAMMAR CHEAT SHEET DATA
+ * ==========================================================================*/
+const TENSES = [
+  { id:'pres_simple', g:'present', n:1, name:'Present Simple', hiName:'सामान्य वर्तमान काल', pehchan:'ता है, ती है, ते हैं, ता हूँ', help:'Do / Does', vf:'V1 / V1+s/es',
+    rows:[
+      ['AFF','Affirmative','Sub + V1 (+s/es) + Obj','वह रोज़ स्कूल जाती है।','She goes to school daily.'],
+      ['NEG','Negative','Sub + do/does + not + V1 + Obj','वे चाय नहीं पीते हैं।','They do not drink tea.'],
+      ['INT','Interrogative','Do/Does + Sub + V1 + Obj?','क्या तुम अंग्रेज़ी बोलती हो?','Do you speak English?'],
+      ['I-N','Int. Negative','Do/Does + Sub + not + V1 + Obj?','क्या वह सच नहीं बोलता है?','Does he not speak the truth?'],
+      ['WH','WH Interrogative','WH + do/does + Sub + V1 + Obj?','तुम कहाँ रहती हो?','Where do you live?'],
+      ['W-N','WH Int. Negative','WH + do/does + Sub + not + V1 + Obj?','तुम पढ़ाई क्यों नहीं करती हो?','Why do you not study?']
+    ]},
+  { id:'pres_cont', g:'present', n:2, name:'Present Continuous', hiName:'अपूर्ण वर्तमान काल', pehchan:'रहा है, रही है, रहे हैं, रहा हूँ', help:'Is / Am / Are', vf:'V1 + ing',
+    rows:[
+      ['AFF','Affirmative','Sub + is/am/are + V1+ing + Obj','प्रिया किताब पढ़ रही है।','Priya is reading a book.'],
+      ['NEG','Negative','Sub + is/am/are + not + V1+ing + Obj','बच्चे शोर नहीं मचा रहे हैं।','Children are not making noise.'],
+      ['INT','Interrogative','Is/Am/Are + Sub + V1+ing + Obj?','क्या तुम मंदिर जा रही हो?','Are you going to the temple?'],
+      ['I-N','Int. Negative','Is/Am/Are + Sub + not + V1+ing + Obj?','क्या वह खाना नहीं खा रही है?','Is she not eating food?'],
+      ['WH','WH Interrogative','WH + is/am/are + Sub + V1+ing + Obj?','तुम कहाँ जा रही हो?','Where are you going?'],
+      ['W-N','WH Int. Negative','WH + is/am/are + Sub + not + V1+ing + Obj?','तुम काम क्यों नहीं कर रही हो?','Why are you not working?']
+    ]},
+  { id:'pres_perf', g:'present', n:3, name:'Present Perfect', hiName:'पूर्ण वर्तमान काल', pehchan:'चुका है, चुकी है, चुके हैं, या है', help:'Has / Have', vf:'V3 (Past Participle)',
+    rows:[
+      ['AFF','Affirmative','Sub + has/have + V3 + Obj','मैंने गृहकार्य पूरा कर लिया है।','I have completed my homework.'],
+      ['NEG','Negative','Sub + has/have + not + V3 + Obj','उसने ताजमहल नहीं देखा है।','He has not seen the Taj Mahal.'],
+      ['INT','Interrogative','Has/Have + Sub + V3 + Obj?','क्या तुमने दूध पी लिया है?','Have you drunk milk?'],
+      ['I-N','Int. Negative','Has/Have + Sub + not + V3 + Obj?','क्या उन्होंने मैच नहीं जीता है?','Have they not won the match?'],
+      ['WH','WH Interrogative','WH + has/have + Sub + V3 + Obj?','तुमने क्या खाया है?','What have you eaten?'],
+      ['W-N','WH Int. Negative','WH + has/have + Sub + not + V3 + Obj?','तुमने काम पूरा क्यों नहीं किया है?','Why have you not finished the work?']
+    ]},
+  { id:'pres_perf_cont', g:'present', n:4, name:'Present Perfect Cont.', hiName:'पूर्ण अपूर्ण वर्तमान काल', pehchan:'से रहा है, से रही है + समय', help:'Has/Have been', vf:'V-ing + Since/For',
+    rows:[
+      ['AFF','Affirmative','Sub + has/have + been + V-ing + since/for','वह सुबह से पढ़ रही है।','She has been studying since morning.'],
+      ['NEG','Negative','Sub + has/have + not + been + V-ing + since/for','मैं दो घंटे से नहीं खेल रही हूँ।','I have not been playing for two hours.'],
+      ['INT','Interrogative','Has/Have + Sub + been + V-ing + since/for?','क्या वे 2020 से यहाँ रह रहे हैं?','Have they been living here since 2020?'],
+      ['I-N','Int. Negative','Has/Have + Sub + not + been + V-ing + since/for?','क्या वह दो दिन से स्कूल नहीं आ रहा है?','Has he not been coming to school for two days?'],
+      ['WH','WH Interrogative','WH + has/have + Sub + been + V-ing + since/for?','तुम दो घंटे से क्या कर रही हो?','What have you been doing for two hours?'],
+      ['W-N','WH Int. Negative','WH + has/have + Sub + not + been + V-ing + since/for?','आप सोमवार से क्यों नहीं आ रहे हैं?','Why have you not been coming since Monday?']
+    ]},
+  { id:'past_simple', g:'past', n:5, name:'Past Simple', hiName:'सामान्य भूतकाल', pehchan:'ता था, ती थी, या, ई, ए', help:'Did (Neg/Int)', vf:'V2 (Aff) / V1 (Did)',
+    rows:[
+      ['AFF','Affirmative','Sub + V2 + Obj','उसने कल एक कहानी लिखी।','She wrote a story yesterday.'],
+      ['NEG','Negative','Sub + did + not + V1 + Obj','हम बाज़ार नहीं गए।','We did not go to the market.'],
+      ['INT','Interrogative','Did + Sub + V1 + Obj?','क्या तुमने फ़िल्म देखी?','Did you watch the movie?'],
+      ['I-N','Int. Negative','Did + Sub + not + V1 + Obj?','क्या उसने तुम्हारी मदद नहीं की?','Did he not help you?'],
+      ['WH','WH Interrogative','WH + did + Sub + V1 + Obj?','तुम कल कहाँ गई थीं?','Where did you go yesterday?'],
+      ['W-N','WH Int. Negative','WH + did + Sub + not + V1 + Obj?','तुमने परीक्षा क्यों नहीं दी?','Why did you not take the exam?']
+    ]},
+  { id:'past_cont', g:'past', n:6, name:'Past Continuous', hiName:'अपूर्ण भूतकाल', pehchan:'रहा था, रही थी, रहे थे', help:'Was / Were', vf:'V1 + ing',
+    rows:[
+      ['AFF','Affirmative','Sub + was/were + V1+ing + Obj','प्रिया गाना गा रही थी।','Priya was singing a song.'],
+      ['NEG','Negative','Sub + was/were + not + V1+ing + Obj','वे अपना पाठ याद नहीं कर रहे थे।','They were not learning their lesson.'],
+      ['INT','Interrogative','Was/Were + Sub + V1+ing + Obj?','क्या तुम साइकिल चला रही थीं?','Were you riding a bicycle?'],
+      ['I-N','Int. Negative','Was/Were + Sub + not + V1+ing + Obj?','क्या वह पढ़ाई नहीं कर रहा था?','Was he not studying?'],
+      ['WH','WH Interrogative','WH + was/were + Sub + V1+ing + Obj?','तुम कहाँ जा रही थीं?','Where were you going?'],
+      ['W-N','WH Int. Negative','WH + was/were + Sub + not + V1+ing + Obj?','वह स्कूल क्यों नहीं जा रहा था?','Why was he not going to school?']
+    ]},
+  { id:'past_perf', g:'past', n:7, name:'Past Perfect', hiName:'पूर्ण भूतकाल', pehchan:'चुका था, चुकी थी, चुके थे, या था', help:'Had (All Subjects)', vf:'V3 (Past Participle)',
+    rows:[
+      ['AFF','Affirmative','Sub + had + V3 + Obj','वह खाना खा चुकी थी।','She had eaten food.'],
+      ['NEG','Negative','Sub + had + not + V3 + Obj','मैंने ताजमहल नहीं देखा था।','I had not seen the Taj Mahal.'],
+      ['INT','Interrogative','Had + Sub + V3 + Obj?','क्या तुम सो चुकी थीं?','Had you slept?'],
+      ['I-N','Int. Negative','Had + Sub + not + V3 + Obj?','क्या आपने खाना नहीं खाया था?','Had you not eaten food?'],
+      ['WH','WH Interrogative','WH + had + Sub + V3 + Obj?','तुमने क्या खाया था?','What had you eaten?'],
+      ['W-N','WH Int. Negative','WH + had + Sub + not + V3 + Obj?','तुमने मैच क्यों नहीं खेला था?','Why had you not played the match?']
+    ]},
+  { id:'past_perf_cont', g:'past', n:8, name:'Past Perfect Cont.', hiName:'पूर्ण अपूर्ण भूतकाल', pehchan:'से रहा था, से रही थी + समय', help:'Had been', vf:'V-ing + Since/For',
+    rows:[
+      ['AFF','Affirmative','Sub + had + been + V-ing + since/for','वह दो घंटे से पढ़ रही थी।','She had been studying for two hours.'],
+      ['NEG','Negative','Sub + had + not + been + V-ing + since/for','हम सुबह से नहीं खेल रहे थे।','We had not been playing since morning.'],
+      ['INT','Interrogative','Had + Sub + been + V-ing + since/for?','क्या तुम सुबह से पढ़ रही थीं?','Had you been studying since morning?'],
+      ['I-N','Int. Negative','Had + Sub + not + been + V-ing + since/for?','क्या वह दो दिन से दवा नहीं ले रहा था?','Had he not been taking medicine for two days?'],
+      ['WH','WH Interrogative','WH + had + Sub + been + V-ing + since/for?','तुम दो घंटे से क्या कर रही थीं?','What had you been doing for two hours?'],
+      ['W-N','WH Int. Negative','WH + had + Sub + not + been + V-ing + since/for?','वह सुबह से पढ़ाई क्यों नहीं कर रहा था?','Why had he not been studying since morning?']
+    ]},
+  { id:'fut_simple', g:'future', n:9, name:'Future Simple', hiName:'सामान्य भविष्य काल', pehchan:'गा, गी, गे', help:'Will / Shall', vf:'V1 (Base Form)',
+    rows:[
+      ['AFF','Affirmative','Sub + will + V1 + Obj','मैं कल दिल्ली जाऊँगी।','I will go to Delhi tomorrow.'],
+      ['NEG','Negative','Sub + will + not + V1 + Obj','वह झूठ नहीं बोलेगी।','She will not tell a lie.'],
+      ['INT','Interrogative','Will + Sub + V1 + Obj?','क्या तुम बैडमिंटन खेलोगी?','Will you play badminton?'],
+      ['I-N','Int. Negative','Will + Sub + not + V1 + Obj?','क्या वे हमारी मदद नहीं करेंगे?','Will they not help us?'],
+      ['WH','WH Interrogative','WH + will + Sub + V1 + Obj?','तुम अब क्या करोगी?','What will you do now?'],
+      ['W-N','WH Int. Negative','WH + will + Sub + not + V1 + Obj?','वह अपना पाठ याद क्यों नहीं करेगा?','Why will he not learn his lesson?']
+    ]},
+  { id:'fut_cont', g:'future', n:10, name:'Future Continuous', hiName:'अपूर्ण भविष्य काल', pehchan:'रहा होगा, रही होगी, रहे होंगे', help:'Will be', vf:'V1 + ing',
+    rows:[
+      ['AFF','Affirmative','Sub + will + be + V1+ing + Obj','मेरी माँ खाना बना रही होंगी।','My mother will be cooking food.'],
+      ['NEG','Negative','Sub + will + not + be + V1+ing + Obj','हम इस समय नहीं सो रहे होंगे।','We will not be sleeping at this time.'],
+      ['INT','Interrogative','Will + Sub + be + V1+ing + Obj?','क्या बच्चे खेल रहे होंगे?','Will children be playing?'],
+      ['I-N','Int. Negative','Will + Sub + not + be + V1+ing + Obj?','क्या वह परीक्षा की तैयारी नहीं कर रहा होगा?','Will he not be preparing for exams?'],
+      ['WH','WH Interrogative','WH + will + Sub + be + V1+ing + Obj?','तुम इस समय कहाँ जा रही होगी?','Where will you be going at this time?'],
+      ['W-N','WH Int. Negative','WH + will + Sub + not + be + V1+ing + Obj?','तुम वहाँ क्यों नहीं जा रही होगी?','Why will you not be going there?']
+    ]},
+  { id:'fut_perf', g:'future', n:11, name:'Future Perfect', hiName:'पूर्ण भविष्य काल', pehchan:'चुका होगा, चुकी होगी, चुके होंगे', help:'Will have', vf:'V3 (Past Participle)',
+    rows:[
+      ['AFF','Affirmative','Sub + will + have + V3 + Obj','वह शाम तक काम पूरा कर चुकी होगी।','She will have finished the work by evening.'],
+      ['NEG','Negative','Sub + will + not + have + V3 + Obj','वे टिकट नहीं खरीद चुके होंगे।','They will not have bought tickets.'],
+      ['INT','Interrogative','Will + Sub + have + V3 + Obj?','क्या वे घर पहुँच चुके होंगे?','Will they have reached home?'],
+      ['I-N','Int. Negative','Will + Sub + not + have + V3 + Obj?','क्या उसने मैच नहीं जीता होगा?','Will he not have won the match?'],
+      ['WH','WH Interrogative','WH + will + Sub + have + V3 + Obj?','वह सोमवार तक कहाँ जा चुका होगा?','Where will he have gone by Monday?'],
+      ['W-N','WH Int. Negative','WH + will + Sub + not + have + V3 + Obj?','तुमने काम समाप्त क्यों नहीं किया होगा?','Why will you not have finished the work?']
+    ]},
+  { id:'fut_perf_cont', g:'future', n:12, name:'Future Perfect Cont.', hiName:'पूर्ण अपूर्ण भविष्य काल', pehchan:'से रहा होगा, से रही होगी + समय', help:'Will have been', vf:'V-ing + For/From',
+    rows:[
+      ['AFF','Affirmative','Sub + will + have + been + V-ing + for/from','वह दो घंटे से पढ़ रही होगी।','She will have been studying for two hours.'],
+      ['NEG','Negative','Sub + will + not + have + been + V-ing + for/from','हम 10 मिनट से इंतज़ार नहीं कर रहे होंगे।','We will not have been waiting for ten minutes.'],
+      ['INT','Interrogative','Will + Sub + have + been + V-ing + for/from?','क्या तुम दो घंटे से खेल रही होगी?','Will you have been playing for two hours?'],
+      ['I-N','Int. Negative','Will + Sub + not + have + been + V-ing + for/from?','क्या वह सुबह से काम नहीं कर रहा होगा?','Will he not have been working from morning?'],
+      ['WH','WH Interrogative','WH + will + Sub + have + been + V-ing + for/from?','तुम दो घंटे से क्या कर रही होगी?','What will you have been doing for two hours?'],
+      ['W-N','WH Int. Negative','WH + will + Sub + not + have + been + V-ing + for/from?','वे दो दिन से काम क्यों नहीं कर रहे होंगे?','Why will they not have been working for two days?']
+    ]}
+];
+
+/* ============================================================================
+ * 6. UNLIMITED BIDIRECTIONAL DAILY-USE SENTENCE ENGINE (HI <-> EN)
+ * ==========================================================================*/
+const SUBJECTS = [
+  { en:'I',           enM:'I',           hi:'मैं',        hiNe:'मैंने',        num:'pl', isI:true,  sgBe:true,  g:'f', resp:false, e:'👧' },
+  { en:'He',          enM:'he',          hi:'वह',        hiNe:'उसने',        num:'sg', isI:false, sgBe:true,  g:'m', resp:false, e:'👦' },
+  { en:'She',         enM:'she',         hi:'वह',        hiNe:'उसने',        num:'sg', isI:false, sgBe:true,  g:'f', resp:false, e:'👧' },
+  { en:'We',          enM:'we',          hi:'हम',        hiNe:'हमने',        num:'pl', isI:false, sgBe:false, g:'m', resp:true,  e:'👨‍👩‍👧‍👦' },
+  { en:'You',         enM:'you',         hi:'तुम',        hiNe:'तुमने',        num:'pl', isI:false, sgBe:false, isYou:true, g:'m', resp:false, e:'🫵' },
+  { en:'They',        enM:'they',        hi:'वे',         hiNe:'उन्होंने',      num:'pl', isI:false, sgBe:false, g:'m', resp:true,  e:'🧑‍🤝‍🧑' },
+  { en:'My mother',   enM:'my mother',   hi:'मेरी माँ',    hiNe:'मेरी माँ ने',   num:'sg', isI:false, sgBe:true,  g:'f', resp:true,  e:'👩‍🍳' },
+  { en:'My brother',  enM:'my brother',  hi:'मेरा भाई',   hiNe:'मेरे भाई ने',  num:'sg', isI:false, sgBe:true,  g:'m', resp:false, e:'👦' },
+  { en:'My friend',   enM:'my friend',   hi:'मेरी सहेली', hiNe:'मेरी सहेली ने', num:'sg', isI:false, sgBe:true,  g:'f', resp:false, e:'👭' },
+  { en:'The children',enM:'the children',hi:'बच्चे',      hiNe:'बच्चों ने',     num:'pl', isI:false, sgBe:false, g:'m', resp:true,  e:'🧒' },
+  { en:'The teacher', enM:'the teacher', hi:'अध्यापक',    hiNe:'अध्यापक ने',    num:'sg', isI:false, sgBe:true,  g:'m', resp:true,  e:'👩‍🏫' }
+];
+
+const ACTIONS = [
+  { v1:'go', v1s:'goes', v2:'went', v3:'gone', ving:'going', oE:'to school', oH:'स्कूल', r:'जा', tr:false, place:true, pM:'गया', pF:'गई', pP:'गए', e:'🏫' },
+  { v1:'go', v1s:'goes', v2:'went', v3:'gone', ving:'going', oE:'to the market', oH:'बाज़ार', r:'जा', tr:false, place:true, pM:'गया', pF:'गई', pP:'गए', e:'🛍️' },
+  { v1:'come', v1s:'comes', v2:'came', v3:'come', ving:'coming', oE:'home', oH:'घर', r:'आ', tr:false, place:true, pM:'आया', pF:'आई', pP:'आए', e:'🏡' },
+  { v1:'read', v1s:'reads', v2:'read', v3:'read', ving:'reading', oE:'a book', oH:'किताब', r:'पढ़', tr:true, pO:'पढ़ी', e:'📖' },
+  { v1:'do', v1s:'does', v2:'did', v3:'done', ving:'doing', oE:'homework', oH:'गृहकार्य', r:'कर', tr:true, pO:'किया', e:'📝' },
+  { v1:'drink', v1s:'drinks', v2:'drank', v3:'drunk', ving:'drinking', oE:'milk', oH:'दूध', r:'पी', tr:true, pO:'पिया', e:'🥛' },
+  { v1:'drink', v1s:'drinks', v2:'drank', v3:'drunk', ving:'drinking', oE:'clean water', oH:'साफ़ पानी', r:'पी', tr:true, pO:'पिया', e:'💧' },
+  { v1:'eat', v1s:'eats', v2:'ate', v3:'eaten', ving:'eating', oE:'food', oH:'खाना', r:'खा', tr:true, pO:'खाया', e:'🍽️' },
+  { v1:'eat', v1s:'eats', v2:'ate', v3:'eaten', ving:'eating', oE:'fresh fruits', oH:'ताज़े फल', r:'खा', tr:true, pO:'खाए', e:'🍎' },
+  { v1:'play', v1s:'plays', v2:'played', v3:'played', ving:'playing', oE:'cricket', oH:'क्रिकेट', r:'खेल', tr:true, pO:'खेला', e:'🏏' },
+  { v1:'play', v1s:'plays', v2:'played', v3:'played', ving:'playing', oE:'badminton', oH:'बैडमिंटन', r:'खेल', tr:true, pO:'खेला', e:'🏸' },
+  { v1:'play', v1s:'plays', v2:'played', v3:'played', ving:'playing', oE:'chess', oH:'शतरंज', r:'खेल', tr:true, pO:'खेला', e:'♟️' },
+  { v1:'watch', v1s:'watches', v2:'watched', v3:'watched', ving:'watching', oE:'TV', oH:'टीवी', r:'देख', tr:true, pO:'देखा', e:'📺' },
+  { v1:'watch', v1s:'watches', v2:'watched', v3:'watched', ving:'watching', oE:'a movie', oH:'एक फ़िल्म', r:'देख', tr:true, pO:'देखी', e:'🎬' },
+  { v1:'write', v1s:'writes', v2:'wrote', v3:'written', ving:'writing', oE:'a letter', oH:'एक पत्र', r:'लिख', tr:true, pO:'लिखा', e:'✉️' },
+  { v1:'write', v1s:'writes', v2:'wrote', v3:'written', ving:'writing', oE:'a story', oH:'एक कहानी', r:'लिख', tr:true, pO:'लिखी', e:'✍️' },
+  { v1:'cook', v1s:'cooks', v2:'cooked', v3:'cooked', ving:'cooking', oE:'delicious food', oH:'स्वादिष्ट खाना', r:'पका', tr:true, pO:'पकाया', e:'🍲' },
+  { v1:'learn', v1s:'learns', v2:'learnt', v3:'learnt', ving:'learning', oE:'English', oH:'अंग्रेज़ी', r:'सीख', tr:true, pO:'सीखी', e:'🌟' },
+  { v1:'learn', v1s:'learns', v2:'learnt', v3:'learnt', ving:'learning', oE:'new words', oH:'नए शब्द', r:'सीख', tr:true, pO:'सीखे', e:'✨' },
+  { v1:'sing', v1s:'sings', v2:'sang', v3:'sung', ving:'singing', oE:'a song', oH:'गाना', r:'गा', tr:true, pO:'गाया', e:'🎤' },
+  { v1:'dance', v1s:'dances', v2:'danced', v3:'danced', ving:'dancing', oE:'on the stage', oH:'मंच पर', r:'नाच', tr:false, place:true, pM:'नाचा', pF:'नाची', pP:'नाचे', e:'💃' },
+  { v1:'help', v1s:'helps', v2:'helped', v3:'helped', ving:'helping', oE:'friends', oH:'दोस्तों की', r:'मदद कर', tr:true, pO:'मदद की', e:'🤝' },
+  { v1:'help', v1s:'helps', v2:'helped', v3:'helped', ving:'helping', oE:'mother', oH:'माँ की', r:'मदद कर', tr:true, pO:'मदद की', e:'❤️' },
+  { v1:'clean', v1s:'cleans', v2:'cleaned', v3:'cleaned', ving:'cleaning', oE:'the room', oH:'कमरा', r:'साफ़ कर', tr:true, pO:'साफ़ किया', e:'🧹' },
+  { v1:'wash', v1s:'washes', v2:'washed', v3:'washed', ving:'washing', oE:'hands', oH:'हाथ', r:'धो', tr:true, pO:'धोए', e:'🧼' },
+  { v1:'solve', v1s:'solves', v2:'solved', v3:'solved', ving:'solving', oE:'math sums', oH:'गणित के सवाल', r:'हल कर', tr:true, pO:'हल किए', e:'🧮' },
+  { v1:'draw', v1s:'draws', v2:'drew', v3:'drawn', ving:'drawing', oE:'a picture', oH:'एक चित्र', r:'बना', tr:true, pO:'बनाया', e:'🎨' },
+  { v1:'paint', v1s:'paints', v2:'painted', v3:'painted', ving:'painting', oE:'a flower', oH:'एक फूल', r:'रंग', tr:true, pO:'रंगा', e:'🖌️' },
+  { v1:'water', v1s:'waters', v2:'watered', v3:'watered', ving:'watering', oE:'the plants', oH:'पौधों में', r:'पानी दे', tr:true, pO:'पानी दिया', e:'🪴' },
+  { v1:'ride', v1s:'rides', v2:'rode', v3:'ridden', ving:'riding', oE:'a bicycle', oH:'साइकिल', r:'चला', tr:true, pO:'चलाई', e:'🚲' },
+  { v1:'speak', v1s:'speaks', v2:'spoke', v3:'spoken', ving:'speaking', oE:'the truth', oH:'सच', r:'बोल', tr:true, pO:'बोला', e:'🗣️' },
+  { v1:'speak', v1s:'speaks', v2:'spoke', v3:'spoken', ving:'speaking', oE:'English fluently', oH:'धाराप्रवाह अंग्रेज़ी', r:'बोल', tr:true, pO:'बोली', e:'💬' },
+  { v1:'study', v1s:'studies', v2:'studied', v3:'studied', ving:'studying', oE:'science', oH:'विज्ञान', r:'पढ़', tr:true, pO:'पढ़ा', e:'🔬' },
+  { v1:'revise', v1s:'revises', v2:'revised', v3:'revised', ving:'revising', oE:'the lesson', oH:'पाठ', r:'दोहरा', tr:true, pO:'दोहराया', e:'🔄' },
+  { v1:'walk', v1s:'walks', v2:'walked', v3:'walked', ving:'walking', oE:'in the park', oH:'पार्क में', r:'टहल', tr:false, place:true, pM:'टहला', pF:'टहली', pP:'टहले', e:'🌳' },
+  { v1:'run', v1s:'runs', v2:'ran', v3:'run', ving:'running', oE:'fast', oH:'तेज़', r:'दौड़', tr:false, pM:'दौड़ा', pF:'दौड़ी', pP:'दौड़े', e:'🏃‍♀️' },
+  { v1:'swim', v1s:'swims', v2:'swam', v3:'swum', ving:'swimming', oE:'in the pool', oH:'पूल में', r:'तैर', tr:false, place:true, pM:'तैरा', pF:'तैरी', pP:'तैरे', e:'🏊‍♀️' },
+  { v1:'buy', v1s:'buys', v2:'bought', v3:'bought', ving:'buying', oE:'a new notebook', oH:'एक नई कॉपी', r:'खरीद', tr:true, pO:'खरीदी', e:'📓' },
+  { v1:'ask', v1s:'asks', v2:'asked', v3:'asked', ving:'asking', oE:'a question', oH:'एक सवाल', r:'पूछ', tr:true, pO:'पूछा', e:'❓' },
+  { v1:'tell', v1s:'tells', v2:'told', v3:'told', ving:'telling', oE:'a story', oH:'एक कहानी', r:'सुना', tr:true, pO:'सुनाई', e:'📚' },
+  { v1:'explain', v1s:'explains', v2:'explained', v3:'explained', ving:'explaining', oE:'the chapter', oH:'अध्याय', r:'समझा', tr:true, pO:'समझाया', e:'👩‍🏫' },
+  { v1:'understand', v1s:'understands', v2:'understood', v3:'understood', ving:'understanding', oE:'the rule', oH:'नियम', r:'समझ', tr:true, pO:'समझा', e:'💡' },
+  { v1:'win', v1s:'wins', v2:'won', v3:'won', ving:'winning', oE:'the match', oH:'मैच', r:'जीत', tr:true, pO:'जीता', e:'🏆' },
+  { v1:'celebrate', v1s:'celebrates', v2:'celebrated', v3:'celebrated', ving:'celebrating', oE:'Diwali', oH:'दिवाली', r:'मना', tr:true, pO:'मनाई', e:'🪔' },
+  { v1:'save', v1s:'saves', v2:'saved', v3:'saved', ving:'saving', oE:'water', oH:'पानी', r:'बचा', tr:true, pO:'बचाया', e:'💧' },
+  { v1:'share', v1s:'shares', v2:'shared', v3:'shared', ving:'sharing', oE:'lunch', oH:'लंच', r:'बाँट', tr:true, pO:'बाँटा', e:'🍱' },
+  { v1:'pack', v1s:'packs', v2:'packed', v3:'packed', ving:'packing', oE:'the school bag', oH:'स्कूल बैग', r:'पैक कर', tr:true, pO:'पैक किया', e:'🎒' },
+  { v1:'plant', v1s:'plants', v2:'planted', v3:'planted', ving:'planting', oE:'green trees', oH:'हरे पेड़', r:'लगा', tr:true, pO:'लगाए', e:'🌱' }
+];
+
+const TIMES = [
+  { en:'since morning', enFut:'from morning', hi:'सुबह से' },
+  { en:'for two hours', enFut:'for two hours', hi:'दो घंटे से' },
+  { en:'since Monday',  enFut:'from Monday',  hi:'सोमवार से' },
+  { en:'for three days',enFut:'for three days',hi:'तीन दिन से' }
+];
+
+const WHS = [
+  { en:'Why',   hi:'क्यों', okPlace:true },
+  { en:'When',  hi:'कब',   okPlace:true },
+  { en:'How',   hi:'कैसे',  okPlace:true },
+  { en:'Where', hi:'कहाँ',  okPlace:false }
+];
+
+const STYPES = [
+  { id:'AFF', label:'Affirmative' },
+  { id:'NEG', label:'Negative' },
+  { id:'INT', label:'Interrogative' },
+  { id:'I-N', label:'Int. Negative' },
+  { id:'WH',  label:'WH Question' },
+  { id:'W-N', label:'WH Int. Neg' }
+];
+
+function hiAgr(s, mS, fS, mP) {
+  if (s.isI) return s.g === 'f' ? fS : mS;
+  if (s.isYou || s.num === 'pl') return mP;
+  if (s.resp) return s.g === 'f' ? fS : mP;
+  return s.g === 'f' ? fS : mS;
+}
+function hiPrAux(s) { return s.isI ? 'हूँ' : s.isYou ? 'हो' : (s.num === 'pl' || s.resp) ? 'हैं' : 'है'; }
+function hiPaAux(s) { return s.isI ? (s.g === 'f' ? 'थी' : 'था') : (s.isYou || s.num === 'pl') ? 'थे' : s.resp ? (s.g === 'f' ? 'थीं' : 'थे') : (s.g === 'f' ? 'थी' : 'था'); }
+function hiFuAux(s) { return s.isI ? (s.g === 'f' ? 'हूँगी' : 'हूँगा') : s.isYou ? 'होगे' : s.num === 'pl' ? 'होंगे' : s.resp ? (s.g === 'f' ? 'होंगी' : 'होंगे') : (s.g === 'f' ? 'होगी' : 'होगा'); }
+
+function hiFutVerb(root, s) {
+  const parts = root.split(' ');
+  const last = parts.pop();
+  const pre = parts.length ? parts.join(' ') + ' ' : '';
+  const isDe = last === 'दे', isPi = last === 'पी', endAa = last.endsWith('ा');
+  if (s.isI) {
+    if (isDe) return pre + (s.g === 'f' ? 'दूँगी' : 'दूँगा');
+    if (isPi) return pre + (s.g === 'f' ? 'पिऊँगी' : 'पिऊँगा');
+    if (endAa) return pre + last + (s.g === 'f' ? 'ऊँगी' : 'ऊँगा');
+    return pre + last + (s.g === 'f' ? 'ूँगी' : 'ूँगा');
+  }
+  if (s.isYou) return pre + (isDe ? 'दोगे' : isPi ? 'पिओगे' : last + (endAa ? 'ओगे' : 'ोगे'));
+  if (s.num === 'pl' || s.resp) {
+    if (s.g === 'f' && s.resp && s.num === 'sg') return pre + (isDe ? 'देंगी' : isPi ? 'पिएँगी' : last + (endAa ? 'एँगी' : 'ेंगी'));
+    return pre + (isDe ? 'देंगे' : isPi ? 'पिएँगे' : last + (endAa ? 'एँगे' : 'ेंगे'));
+  }
+  if (s.g === 'f') return pre + (isDe ? 'देगी' : isPi ? 'पिएगी' : last + (endAa ? 'एगी' : 'ेगी'));
+  return pre + (isDe ? 'देगा' : isPi ? 'पिएगा' : last + (endAa ? 'एगा' : 'ेगा'));
+}
+
+function makeSentence(fTense = 'all', fType = 'all') {
+  const tObj = fTense === 'all' ? TENSES[Math.floor(Math.random() * TENSES.length)] : (TENSES.find(t => t.id === fTense) || TENSES[0]);
+  const sObj = fType === 'all' ? STYPES[Math.floor(Math.random() * STYPES.length)] : (STYPES.find(x => x.id === fType) || STYPES[0]);
+  const sub = SUBJECTS[Math.floor(Math.random() * SUBJECTS.length)];
+  const act = ACTIONS[Math.floor(Math.random() * ACTIONS.length)];
+  const tm  = TIMES[Math.floor(Math.random() * TIMES.length)];
+  const whPool = WHS.filter(w => !act.place || w.okPlace);
+  const wh = sObj.id === 'W-N' ? { en:'Why', hi:'क्यों' } : whPool[Math.floor(Math.random() * whPool.length)];
+
+  const tid = tObj.id, tp = sObj.id, sg = sub.num === 'sg';
+  const doA = sg ? 'does' : 'do', doC = sg ? 'Does' : 'Do';
+  const beP = sub.isI ? 'am' : (sg ? 'is' : 'are'), bePC = sub.isI ? 'Am' : (sg ? 'Is' : 'Are');
+  const haA = sg ? 'has' : 'have', haC = sg ? 'Has' : 'Have';
+  const bePa = sub.sgBe ? 'was' : 'were', bePaC = sub.sgBe ? 'Was' : 'Were';
+  const S = sub.en, sM = sub.enM, O = act.oE;
+  let en = '';
+
+  if (tid === 'pres_simple') en = tp==='AFF' ? `${S} ${sg?act.v1s:act.v1} ${O}.` : tp==='NEG' ? `${S} ${doA} not ${act.v1} ${O}.` : tp==='INT' ? `${doC} ${sM} ${act.v1} ${O}?` : tp==='I-N' ? `${doC} ${sM} not ${act.v1} ${O}?` : tp==='WH' ? `${wh.en} ${doA} ${sM} ${act.v1} ${O}?` : `${wh.en} ${doA} ${sM} not ${act.v1} ${O}?`;
+  else if (tid === 'pres_cont') en = tp==='AFF' ? `${S} ${beP} ${act.ving} ${O}.` : tp==='NEG' ? `${S} ${beP} not ${act.ving} ${O}.` : tp==='INT' ? `${bePC} ${sM} ${act.ving} ${O}?` : tp==='I-N' ? `${bePC} ${sM} not ${act.ving} ${O}?` : tp==='WH' ? `${wh.en} ${beP} ${sM} ${act.ving} ${O}?` : `${wh.en} ${beP} ${sM} not ${act.ving} ${O}?`;
+  else if (tid === 'pres_perf') en = tp==='AFF' ? `${S} ${haA} ${act.v3} ${O}.` : tp==='NEG' ? `${S} ${haA} not ${act.v3} ${O}.` : tp==='INT' ? `${haC} ${sM} ${act.v3} ${O}?` : tp==='I-N' ? `${haC} ${sM} not ${act.v3} ${O}?` : tp==='WH' ? `${wh.en} ${haA} ${sM} ${act.v3} ${O}?` : `${wh.en} ${haA} ${sM} not ${act.v3} ${O}?`;
+  else if (tid === 'pres_perf_cont') en = tp==='AFF' ? `${S} ${haA} been ${act.ving} ${O} ${tm.en}.` : tp==='NEG' ? `${S} ${haA} not been ${act.ving} ${O} ${tm.en}.` : tp==='INT' ? `${haC} ${sM} been ${act.ving} ${O} ${tm.en}?` : tp==='I-N' ? `${haC} ${sM} not been ${act.ving} ${O} ${tm.en}?` : tp==='WH' ? `${wh.en} ${haA} ${sM} been ${act.ving} ${O} ${tm.en}?` : `${wh.en} ${haA} ${sM} not been ${act.ving} ${O} ${tm.en}?`;
+  else if (tid === 'past_simple') en = tp==='AFF' ? `${S} ${act.v2} ${O}.` : tp==='NEG' ? `${S} did not ${act.v1} ${O}.` : tp==='INT' ? `Did ${sM} ${act.v1} ${O}?` : tp==='I-N' ? `Did ${sM} not ${act.v1} ${O}?` : tp==='WH' ? `${wh.en} did ${sM} ${act.v1} ${O}?` : `${wh.en} did ${sM} not ${act.v1} ${O}?`;
+  else if (tid === 'past_cont') en = tp==='AFF' ? `${S} ${bePa} ${act.ving} ${O}.` : tp==='NEG' ? `${S} ${bePa} not ${act.ving} ${O}.` : tp==='INT' ? `${bePaC} ${sM} ${act.ving} ${O}?` : tp==='I-N' ? `${bePaC} ${sM} not ${act.ving} ${O}?` : tp==='WH' ? `${wh.en} ${bePa} ${sM} ${act.ving} ${O}?` : `${wh.en} ${bePa} ${sM} not ${act.ving} ${O}?`;
+  else if (tid === 'past_perf') en = tp==='AFF' ? `${S} had ${act.v3} ${O}.` : tp==='NEG' ? `${S} had not ${act.v3} ${O}.` : tp==='INT' ? `Had ${sM} ${act.v3} ${O}?` : tp==='I-N' ? `Had ${sM} not ${act.v3} ${O}?` : tp==='WH' ? `${wh.en} had ${sM} ${act.v3} ${O}?` : `${wh.en} had ${sM} not ${act.v3} ${O}?`;
+  else if (tid === 'past_perf_cont') en = tp==='AFF' ? `${S} had been ${act.ving} ${O} ${tm.en}.` : tp==='NEG' ? `${S} had not been ${act.ving} ${O} ${tm.en}.` : tp==='INT' ? `Had ${sM} been ${act.ving} ${O} ${tm.en}?` : tp==='I-N' ? `Had ${sM} not been ${act.ving} ${O} ${tm.en}?` : tp==='WH' ? `${wh.en} had ${sM} been ${act.ving} ${O} ${tm.en}?` : `${wh.en} had ${sM} not been ${act.ving} ${O} ${tm.en}?`;
+  else if (tid === 'fut_simple') en = tp==='AFF' ? `${S} will ${act.v1} ${O}.` : tp==='NEG' ? `${S} will not ${act.v1} ${O}.` : tp==='INT' ? `Will ${sM} ${act.v1} ${O}?` : tp==='I-N' ? `Will ${sM} not ${act.v1} ${O}?` : tp==='WH' ? `${wh.en} will ${sM} ${act.v1} ${O}?` : `${wh.en} will ${sM} not ${act.v1} ${O}?`;
+  else if (tid === 'fut_cont') en = tp==='AFF' ? `${S} will be ${act.ving} ${O}.` : tp==='NEG' ? `${S} will not be ${act.ving} ${O}.` : tp==='INT' ? `Will ${sM} be ${act.ving} ${O}?` : tp==='I-N' ? `Will ${sM} not be ${act.ving} ${O}?` : tp==='WH' ? `${wh.en} will ${sM} be ${act.ving} ${O}?` : `${wh.en} will ${sM} not be ${act.ving} ${O}?`;
+  else if (tid === 'fut_perf') en = tp==='AFF' ? `${S} will have ${act.v3} ${O}.` : tp==='NEG' ? `${S} will not have ${act.v3} ${O}.` : tp==='INT' ? `Will ${sM} have ${act.v3} ${O}?` : tp==='I-N' ? `Will ${sM} not have ${act.v3} ${O}?` : tp==='WH' ? `${wh.en} will ${sM} have ${act.v3} ${O}?` : `${wh.en} will ${sM} not have ${act.v3} ${O}?`;
+  else en = tp==='AFF' ? `${S} will have been ${act.ving} ${O} ${tm.enFut}.` : tp==='NEG' ? `${S} will not have been ${act.ving} ${O} ${tm.enFut}.` : tp==='INT' ? `Will ${sM} have been ${act.ving} ${O} ${tm.enFut}?` : tp==='I-N' ? `Will ${sM} not have been ${act.ving} ${O} ${tm.enFut}?` : tp==='WH' ? `${wh.en} will ${sM} have been ${act.ving} ${O} ${tm.enFut}?` : `${wh.en} will ${sM} not have been ${act.ving} ${O} ${tm.enFut}?`;
+
+  const isQ = ['INT','I-N','WH','W-N'].includes(tp);
+  const isNeg = ['NEG','I-N','W-N'].includes(tp);
+  const isKya = ['INT','I-N'].includes(tp);
+  const isWh = ['WH','W-N'].includes(tp);
+  const hiSub = (tid === 'past_simple' && act.tr) ? sub.hiNe : sub.hi;
+  const hiTm = ['pres_perf_cont','past_perf_cont','fut_perf_cont'].includes(tid) ? `${tm.hi} ` : '';
+  let vp = '';
+
+  if (tid === 'pres_simple') vp = `${act.r}${hiAgr(sub,'ता','ती','ते')} ${hiPrAux(sub)}`;
+  else if (tid === 'pres_cont' || tid === 'pres_perf_cont') vp = `${act.r} ${hiAgr(sub,'रहा','रही','रहे')} ${hiPrAux(sub)}`;
+  else if (tid === 'pres_perf') vp = `${act.r} ${hiAgr(sub,'चुका','चुकी','चुके')} ${hiPrAux(sub)}`;
+  else if (tid === 'past_simple') vp = act.tr ? act.pO : hiAgr(sub, act.pM, act.pF, act.pP);
+  else if (tid === 'past_cont' || tid === 'past_perf_cont') vp = `${act.r} ${hiAgr(sub,'रहा','रही','रहे')} ${hiPaAux(sub)}`;
+  else if (tid === 'past_perf') vp = `${act.r} ${hiAgr(sub,'चुका','चुकी','चुके')} ${hiPaAux(sub)}`;
+  else if (tid === 'fut_simple') vp = hiFutVerb(act.r, sub);
+  else if (tid === 'fut_cont' || tid === 'fut_perf_cont') vp = `${act.r} ${hiAgr(sub,'रहा','रही','रहे')} ${hiFuAux(sub)}`;
+  else vp = `${act.r} ${hiAgr(sub,'चुका','चुकी','चुके')} ${hiFuAux(sub)}`;
+
+  const hi = `${isKya?'क्या ':''}${hiSub} ${hiTm}${act.oH} ${isWh?wh.hi+' ':''}${isNeg?'नहीं ':''}${vp}${isQ?'?':'।'}`.replace(/\s+/g,' ').trim();
+  const row = tObj.rows.find(r => r[0] === tp) || tObj.rows[0];
+
+  return {
+    id: `${tid}_${tp}_${sub.en}_${act.v1}`,
+    hi, en,
+    tenseName: tObj.name,
+    typeCode: tp,
+    typeLabel: sObj.label,
+    formula: row[2],
+    pehchan: tObj.pehchan,
+    subEmoji: sub.e,
+    verbEmoji: act.e
+  };
+}
+
+/* ============================================================================
+ * 7. APP NAVIGATION & VIEW STATE
+ * ==========================================================================*/
+let tab = 'home';
+let spotIdx = Math.floor(Math.random() * RAW_VOCAB.length);
+
+// Vocab state
+let vMode = 'list'; // 'list' | 'quiz'
+let vCat = 'All';
+let vSearch = '';
+let vPage = 1;
+let vQuiz = null, vQuizOpts = [], vQuizAns = null;
+
+// Verb state
+let vbMode = 'list'; // 'list' | 'blitz'
+let vbCat = 'All';
+let vbSearch = '';
+let vbPage = 1;
+// 60s Verb Blitz state
+let blitzRunning = false, blitzOver = false, blitzTime = 60, blitzScore = 0, blitzTimer = null;
+let blitzQ = null, blitzFeedback = null;
+
+// Tense state
+let tTab = 'present';
+
+// Translate state
+let trDir = 'both';    // 'hi2en' | 'en2hi' | 'both'
+let trCurDir = 'hi2en';
+let trMode = 'build';  // 'build' | 'flash' | 'type'
+let trTense = 'all';
+let trType = 'all';
+let trSent = null;
+let trTiles = [], trSel = [], trBuildRes = null;
+let trFlipped = false;
+let trInput = '', trHint = false, trTypeRes = null;
+
+function stopBlitzTimer() {
+  if (blitzTimer) { clearInterval(blitzTimer); blitzTimer = null; }
+  blitzRunning = false;
+}
+
+function switchTab(next, opts = {}) {
+  if (tab === 'verbs' && next !== 'verbs') stopBlitzTimer();
+  tab = next;
+  playSfx('tap');
+
+  if (tab === 'vocab' && opts.mode) vMode = opts.mode;
+  if (tab === 'vocab' && vMode === 'quiz' && !vQuiz) nextVQuiz(false);
+
+  if (tab === 'verbs' && opts.mode) vbMode = opts.mode;
+
+  if (tab === 'translate') {
+    if (opts.tense) trTense = opts.tense;
+    if (opts.dir) trDir = opts.dir;
+    if (opts.mode) trMode = opts.mode;
+    if (!trSent || opts.tense) nextSentence(false);
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  render();
+  document.getElementById('main-content').scrollTop = 0;
+}
+
+function render() {
+  const m = document.getElementById('main-content');
+  if (tab === 'home') m.innerHTML = viewHome();
+  else if (tab === 'vocab') m.innerHTML = viewVocab();
+  else if (tab === 'verbs') m.innerHTML = viewVerbs();
+  else if (tab === 'tenses') m.innerHTML = viewTenses();
+  else m.innerHTML = viewTranslate();
+}
+
+/* ============================================================================
+ * 8. HOME TAB (QUEST HUB + COMPANION + WEAK WORDS RESCUE)
+ * ==========================================================================*/
+function viewHome() {
+  const comp = COMPANIONS.find(c => c.id === state.companion) || COMPANIONS[0];
+  const { level, into, rank } = getLevelInfo();
+  const vocabList = getVocabList();
+  const verbList = getVerbList();
+  const w = vocabList[spotIdx % vocabList.length];
+  const masteredW = Object.values(state.vocabMastery).filter(x => x === 'mastered').length;
+  const masteredV = Object.values(state.verbMastery).filter(x => x === 'mastered').length;
+
+  const quests = [
+    { key:'words', ico:'🎨', title:'Learn 5 New Words',      cur:Math.min(state.qWords, 5),  max:5,  gems:20 },
+    { key:'trans', ico:'🎯', title:'Translate 10 Sentences', cur:Math.min(state.qTrans, 10), max:10, gems:30 },
+    { key:'blitz', ico:'⚡', title:'Score 5 in Verb Blitz',  cur:Math.min(state.qBlitz, 5),  max:5,  gems:25 }
+  ];
+
+  return `
+    <div class="stack pop">
+      <!-- HERO WITH COMPANION & LEVEL -->
+      <div class="hero">
+        <div class="row" style="align-items:flex-start; gap:12px;">
+          <div class="companion-box" onclick="openCompanionModal()" title="Change Study Companion">
+            <span class="float">${comp.emoji}</span>
+            <span class="companion-edit">🛍️</span>
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div class="between">
+              <span class="tag" style="background:rgba(0,0,0,0.22); color:#fff;">Lvl ${level} • ${rank}</span>
+              ${state.combo >= 2 ? `<span class="tag" style="background:#fbbf24; color:#1e293b;">🔥 ${state.combo}x</span>` : ''}
+            </div>
+            <div style="font-size:16px; font-weight:900; margin-top:6px;">Namaste, Champion! ✨</div>
+            <div class="hi" style="font-size:12px; opacity:0.95; margin-top:2px; line-height:1.35;">"${comp.msg}"</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; background:rgba(0,0,0,0.18); border-radius:16px; padding:10px 12px;">
+          <div class="between" style="font-size:11px; font-weight:800; margin-bottom:5px;">
+            <span>Level ${level} Progress</span>
+            <span>${into} / 100 XP</span>
+          </div>
+          <div class="pbar"><div class="pfill" style="width:${into}%"></div></div>
+        </div>
+      </div>
+
+      <!-- LIBRARY PROGRESS STRIP -->
+      <div class="grid-3">
+        <div class="card" style="text-align:center; padding:10px; cursor:pointer;" onclick="switchTab('vocab')">
+          <div style="font-size:17px; font-weight:900; color:var(--primary);">${masteredW}<span style="font-size:11px; color:var(--muted);">/${vocabList.length}</span></div>
+          <div style="font-size:10px; font-weight:800; color:var(--muted);">VOCAB ⭐</div>
+        </div>
+        <div class="card" style="text-align:center; padding:10px; cursor:pointer;" onclick="switchTab('verbs')">
+          <div style="font-size:17px; font-weight:900; color:var(--amber);">${masteredV}<span style="font-size:11px; color:var(--muted);">/${verbList.length}</span></div>
+          <div style="font-size:10px; font-weight:800; color:var(--muted);">VERBS ⭐</div>
+        </div>
+        <div class="card" style="text-align:center; padding:10px; cursor:pointer;" onclick="openCompanionModal()">
+          <div style="font-size:17px; font-weight:900; color:var(--accent);">${state.unlockedCompanions.length}/${COMPANIONS.length}</div>
+          <div style="font-size:10px; font-weight:800; color:var(--muted);">PETS 🐾</div>
+        </div>
+      </div>
+
+      <!-- WEAK WORDS RESCUE BANNER -->
+      ${state.weakQueue.length > 0 ? `
+        <div class="card" style="background:var(--coral-soft); border-color:#fecdd3; cursor:pointer;" onclick="openRescueModal()">
+          <div class="between">
+            <div class="row">
+              <span style="font-size:26px;">🛟</span>
+              <div>
+                <div style="font-size:13px; font-weight:900; color:#be123c;">Weak Words Rescue (${state.weakQueue.length})</div>
+                <div style="font-size:11px; font-weight:700; color:#e11d48;">Review missed items so you NEVER forget!</div>
+              </div>
+            </div>
+            <span class="btn btn-coral btn-sm">Rescue</span>
+          </div>
+        </div>
+      ` : ''}
+
+      <!-- DAILY 3 QUESTS -->
+      <div class="card">
+        <div class="between" style="margin-bottom:10px;">
+          <div style="font-size:13px; font-weight:900;">🎯 Daily 3 Quests</div>
+          <span class="tag tag-sky">Win 💎 Gems!</span>
+        </div>
+        <div class="stack" style="gap:8px;">
+          ${quests.map(q => {
+            const done = q.cur >= q.max;
+            const claimed = state.qClaimed[q.key];
+            const pct = Math.round((q.cur / q.max) * 100);
+            return `
+              <div style="background:#f8fafc; border:1px solid var(--border); border-radius:16px; padding:10px; display:flex; align-items:center; gap:10px;">
+                <span style="font-size:22px;">${q.ico}</span>
+                <div style="flex:1; min-width:0;">
+                  <div class="between" style="font-size:12px; font-weight:800; margin-bottom:4px;">
+                    <span>${q.title}</span>
+                    <span>${q.cur}/${q.max}</span>
+                  </div>
+                  <div class="pbar pbar-dark"><div class="pfill ${done?'pfill-green':'pfill-primary'}" style="width:${pct}%"></div></div>
+                </div>
+                ${done && !claimed
+                  ? `<button class="btn btn-emerald btn-sm" onclick="claimQuest('${q.key}', ${q.gems})">+${q.gems} 💎</button>`
+                  : `<span style="font-size:11px; font-weight:900; color:${claimed?'var(--emerald)':'var(--muted)'};">${claimed?'✅ Done':'+'+q.gems+' 💎'}</span>`
+                }
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- WORD OF THE MOMENT -->
+      <div class="card">
+        <div class="between" style="margin-bottom:10px;">
+          <span class="tag tag-indigo">✨ Word of the Moment</span>
+          <button class="btn btn-soft btn-sm" onclick="shuffleSpot()">🔀 New Word</button>
+        </div>
+        <div class="row" style="align-items:flex-start; gap:12px;">
+          <div class="emoji-box"><span class="float">${w.emoji}</span></div>
+          <div style="flex:1; min-width:0;">
+            <div class="between">
+              <div style="font-size:18px; font-weight:900;">${w.word}</div>
+              <button class="icon-btn" style="background:var(--primary); color:#fff; border:none;" onclick="speak('${esc(w.word)}. ${esc(w.ex)}','en')">🔊</button>
+            </div>
+            <div class="hi" style="font-size:11px; font-weight:800; color:var(--primary);">उच्चारण: ${w.pron}</div>
+            <div class="hi" style="font-size:14px; font-weight:900; margin-top:2px;">${w.hi}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">${w.en}</div>
+          </div>
+        </div>
+        <div style="margin-top:10px; background:#f8fafc; padding:8px 10px; border-radius:12px; font-size:12px; font-weight:700; color:#334155;">
+          💬 "${w.ex}"
+        </div>
+      </div>
+
+      <!-- QUICK LAUNCH ACTIONS -->
+      <div class="grid-2">
+        <button class="btn btn-primary" style="flex-direction:column; align-items:flex-start; padding:14px; text-align:left;" onclick="switchTab('translate',{dir:'both',mode:'build'})">
+          <span style="font-size:22px;">🎯</span>
+          <span style="font-size:13px;">Hi ↔ En Mix</span>
+          <span style="font-size:10px; opacity:0.85; font-weight:700;">Unlimited Daily Sentences</span>
+        </button>
+        <button class="btn btn-amber" style="flex-direction:column; align-items:flex-start; padding:14px; text-align:left;" onclick="switchTab('verbs',{mode:'blitz'})">
+          <span style="font-size:22px;">⚡</span>
+          <span style="font-size:13px;">60s Verb Blitz</span>
+          <span style="font-size:10px; opacity:0.9; font-weight:700;">Best Score: ${state.blitzHigh}</span>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function shuffleSpot() {
+  playSfx('tap');
+  spotIdx = Math.floor(Math.random() * getVocabList().length);
+  render();
+}
+
+function claimQuest(key, gems) {
+  if (state.qClaimed[key]) return;
+  state.qClaimed[key] = true;
+  state.gems += gems;
+  state.xp += 25;
+  playSfx('fanfare');
+  burstConfetti();
+  saveState();
+  showToast(`🎉 Quest Claimed! +${gems} 💎 & +25 XP`, 'gold');
+  render();
+}
+
+/* ============================================================================
+ * 9. VOCAB VAULT TAB (VISUAL CARDS + PICTURE QUIZ + 1000+ CSV IMPORTER)
+ * ==========================================================================*/
+function getFilteredVocab() {
+  const q = vSearch.trim().toLowerCase();
+  return getVocabList().filter(w => {
+    if (vCat !== 'All' && w.cat !== vCat) return false;
+    if (q && !w.word.toLowerCase().includes(q) && !w.hi.includes(q) && !w.en.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function viewVocab() {
+  const all = getVocabList();
+  const cats = ['All', ...new Set(all.map(x => x.cat))];
+
+  const top = `
+    <div class="seg-bar" style="margin-bottom:10px;">
+      <button class="seg-btn ${vMode==='list'?'active':''}" onclick="vMode='list';playSfx('tap');render()">📖 Vocab Vault (${all.length})</button>
+      <button class="seg-btn ${vMode==='quiz'?'active':''}" onclick="vMode='quiz';nextVQuiz(true)">🧩 Picture Quiz</button>
+    </div>
+    <div class="scroll-pills" style="margin-bottom:10px;">
+      ${cats.map(c => `<button class="chip ${vCat===c?'active':''}" onclick="vCat='${esc(c)}';vPage=1;playSfx('tap');if(vMode==='quiz')nextVQuiz(false);render()">${c}</button>`).join('')}
+    </div>
+  `;
+
+  if (vMode === 'quiz') {
+    if (!vQuiz) nextVQuiz(false);
+    const q = vQuiz;
+    return `
+      <div class="pop">
+        ${top}
+        <div class="card" style="text-align:center; padding:20px 16px;">
+          <div class="between" style="margin-bottom:10px;">
+            <span class="tag tag-purple">${q.cat}</span>
+            ${state.combo >= 2 ? `<span class="tag tag-amber">🔥 ${state.combo}x Combo</span>` : ''}
+          </div>
+          <div class="emoji-box" style="width:96px; height:96px; font-size:54px; margin:10px auto 12px; border-radius:26px;">
+            <span class="float">${q.emoji}</span>
+          </div>
+          <div class="hi" style="font-size:21px; font-weight:900;">${q.hi}</div>
+          <div class="hi" style="font-size:12px; font-weight:800; color:var(--primary); margin:4px 0 14px;">उच्चारण हिंट: ${q.pron}</div>
+
+          <div class="grid-2" style="gap:10px;">
+            ${vQuizOpts.map(o => {
+              let cls = 'opt-btn';
+              if (vQuizAns) {
+                if (o.id === q.id) cls += ' correct';
+                else if (o.id === vQuizAns) cls += ' wrong';
+                else cls += ' dim';
+              }
+              return `<button class="${cls}" ${vQuizAns?'disabled':''} onclick="answerVQuiz('${o.id}')">${o.word}</button>`;
+            }).join('')}
+          </div>
+
+          ${vQuizAns ? `
+            <div style="margin-top:14px; text-align:left; background:var(--primary-soft); border-radius:16px; padding:12px;">
+              <div class="between">
+                <strong style="color:var(--primary-dark);">${q.word} (${q.pron})</strong>
+                <button class="icon-btn" style="background:var(--primary); color:#fff; border:none;" onclick="speak('${esc(q.word)}. ${esc(q.ex)}','en')">🔊</button>
+              </div>
+              <div style="font-size:12px; color:#334155; margin-top:4px;">${q.en}</div>
+              <div style="font-size:12px; font-weight:700; color:#475569; margin-top:4px;">"${q.ex}"</div>
+            </div>
+            <button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="nextVQuiz(true)">Next Picture ➡️</button>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  const list = getFilteredVocab();
+  const shown = list.slice(0, vPage * 25);
+
+  return `
+    <div class="pop">
+      ${top}
+      <div class="row" style="margin-bottom:10px;">
+        <input class="input" value="${escAttr(vSearch)}" oninput="vSearch=this.value;vPage=1;render()" placeholder="🔍 Search English or Hindi word..." />
+        <button class="btn btn-soft btn-sm" style="flex-shrink:0; height:42px;" onclick="openImportModal('vocab')">📥 Import</button>
+      </div>
+
+      <div style="font-size:11px; font-weight:800; color:var(--muted); margin-bottom:8px;">
+        Showing ${shown.length} of ${list.length} words • Tap ⭐ to mark mastered
+      </div>
+
+      <div class="stack">
+        ${shown.map(w => {
+          const st = state.vocabMastery[w.id] || 'new';
+          return `
+            <div class="card" style="${st==='mastered'?'border-color:#6ee7b7; background:#f0fdf4;':''}">
+              <div class="row" style="align-items:flex-start; gap:12px;">
+                <div class="emoji-box">${w.emoji}</div>
+                <div style="flex:1; min-width:0;">
+                  <div class="between">
+                    <div>
+                      <div style="font-size:16px; font-weight:900;">${w.word}</div>
+                      <div class="hi" style="font-size:11px; font-weight:800; color:var(--primary);">उच्चारण: ${w.pron}</div>
+                    </div>
+                    <div class="row" style="gap:5px;">
+                      <button class="icon-btn" style="background:var(--primary-soft); color:var(--primary-dark); border:none;" onclick="speak('${esc(w.word)}','en')">🔊</button>
+                      <button class="icon-btn" style="background:${st==='mastered'?'#10b981':'#f1f5f9'}; color:${st==='mastered'?'#fff':'#64748b'}; border:none;" onclick="toggleVocabMaster('${w.id}')">⭐</button>
+                    </div>
+                  </div>
+                  <div class="hi" style="font-size:14px; font-weight:900; margin-top:3px;">${w.hi}</div>
+                  <div style="font-size:11px; color:var(--muted); margin-top:1px;">${w.en}</div>
+                </div>
+              </div>
+              <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span style="font-size:11px; font-weight:700; color:#475569; cursor:pointer;" onclick="speak('${esc(w.ex)}','en')">🔊 "${w.ex}"</span>
+                <span class="tag ${st==='mastered'?'tag-emerald':'tag-indigo'}">${st==='mastered'?'Mastered ⭐':w.cat}</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      ${shown.length < list.length ? `
+        <button class="btn btn-soft btn-full" style="margin-top:12px;" onclick="vPage++;render()">Load More Words (${list.length - shown.length} left)</button>
+      ` : ''}
+    </div>
+  `;
+}
+
+function toggleVocabMaster(id) {
+  const cur = state.vocabMastery[id];
+  if (cur === 'mastered') {
+    delete state.vocabMastery[id];
+    playSfx('tap');
+    saveState();
+  } else {
+    state.vocabMastery[id] = 'mastered';
+    state.qWords += 1;
+    removeWeak(id);
+    playSfx('ok');
+    awardProgress(10, 'Word Mastered!', false);
+  }
+  render();
+}
+
+function nextVQuiz(rerender = true) {
+  vQuizAns = null;
+  const all = getVocabList();
+  const pool = vCat === 'All' ? all : all.filter(w => w.cat === vCat);
+  const src = pool.length >= 4 ? pool : all;
+  vQuiz = src[Math.floor(Math.random() * src.length)];
+  const dist = all.filter(x => x.id !== vQuiz.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  vQuizOpts = [vQuiz, ...dist].sort(() => Math.random() - 0.5);
+  if (rerender) { playSfx('tap'); render(); }
+}
+
+function answerVQuiz(id) {
+  if (vQuizAns) return;
+  vQuizAns = id;
+  if (id === vQuiz.id) {
+    state.vocabMastery[vQuiz.id] = 'mastered';
+    state.qWords += 1;
+    removeWeak(vQuiz.id);
+    playSfx('ok');
+    burstConfetti();
+    awardProgress(15, 'Picture Match!');
+    speak(vQuiz.word, 'en');
+  } else {
+    state.vocabMastery[vQuiz.id] = 'learning';
+    resetCombo();
+    playSfx('err');
+    pushWeak({ id: vQuiz.id, type: 'vocab', prompt: `${vQuiz.emoji} ${vQuiz.word} (${vQuiz.pron})`, answer: vQuiz.hi, hint: vQuiz.ex });
+    showToast(`Right word: ${vQuiz.word}`, 'err');
+  }
+  render();
+}
+
+/* ============================================================================
+ * 10. VERB ARENA TAB (155+ VERBS + 60-SECOND VERB BLITZ + CSV IMPORTER)
+ * ==========================================================================*/
+function getFilteredVerbs() {
+  const q = vbSearch.trim().toLowerCase();
+  return getVerbList().filter(v => {
+    if (vbCat !== 'All' && v.cat !== vbCat) return false;
+    if (q && !v.v1.toLowerCase().includes(q) && !v.v2.toLowerCase().includes(q) && !v.hi.includes(q)) return false;
+    return true;
+  });
+}
+
+function viewVerbs() {
+  const all = getVerbList();
+  const cats = ['All', ...new Set(all.map(x => x.cat))];
+
+  const top = `
+    <div class="seg-bar" style="margin-bottom:10px;">
+      <button class="seg-btn ${vbMode==='list'?'active':''}" onclick="stopBlitzTimer();vbMode='list';playSfx('tap');render()">⚡ Verb Bank (${all.length})</button>
+      <button class="seg-btn ${vbMode==='blitz'?'active':''}" onclick="vbMode='blitz';playSfx('tap');render()">🔥 60s Verb Blitz</button>
+    </div>
+  `;
+
+  if (vbMode === 'blitz') {
+    if (!blitzRunning && !blitzOver) {
+      return `
+        <div class="pop">
+          ${top}
+          <div class="card" style="text-align:center; padding:26px 18px;">
+            <div style="font-size:56px;" class="float">⚡</div>
+            <h2 style="margin:8px 0 4px; font-size:20px; font-weight:900;">60-Second Verb Blitz!</h2>
+            <p style="font-size:12px; color:var(--muted); margin:0 0 16px;">Answer as many V2, V3, V-ing & Hindi verb questions as fast as you can for Combo Multipliers!</p>
+            <div class="tag tag-amber" style="font-size:12px; padding:6px 14px; margin-bottom:16px;">🏆 High Score: ${state.blitzHigh}</div>
+            <button class="btn btn-amber btn-full" style="font-size:15px; padding:14px;" onclick="startBlitz()">Start 60s Blitz 🚀</button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (blitzOver) {
+      return `
+        <div class="pop">
+          ${top}
+          <div class="card" style="text-align:center; padding:26px 18px;">
+            <div style="font-size:56px;">🏆</div>
+            <h2 style="margin:8px 0 4px; font-size:22px; font-weight:900;">Time’s Up!</h2>
+            <div style="font-size:38px; font-weight:900; color:var(--primary); margin:6px 0;">${blitzScore} Correct!</div>
+            <div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:16px;">Best High Score: ${state.blitzHigh}</div>
+            <button class="btn btn-primary btn-full" onclick="startBlitz()">Play Again 🔁</button>
+          </div>
+        </div>
+      `;
+    }
+
+    const q = blitzQ;
+    return `
+      <div class="pop">
+        ${top}
+        <div class="card" style="text-align:center; padding:18px;">
+          <div class="between" style="margin-bottom:10px;">
+            <span class="tag tag-coral" id="blitz-clock">⏱️ ${blitzTime}s</span>
+            <span class="tag tag-emerald">Score: ${blitzScore}</span>
+            ${state.combo >= 2 ? `<span class="tag tag-amber">🔥 ${state.combo}x</span>` : ''}
+          </div>
+          <div class="tag tag-indigo" style="margin-bottom:8px;">${q.askLabel}</div>
+          <div style="font-size:44px; margin:4px 0;">${q.v.emoji}</div>
+          <div class="hi" style="font-size:20px; font-weight:900;">${q.askKey === 'hi' ? q.v.v1 : q.v.hi}</div>
+          <div style="font-size:11px; font-weight:800; color:var(--muted); margin-bottom:12px;">V1: ${q.v.v1} • ${q.v.type}</div>
+
+          <div class="grid-2" style="gap:10px;">
+            ${q.opts.map(o => `<button class="opt-btn hi" onclick="answerBlitz('${esc(o)}')">${o}</button>`).join('')}
+          </div>
+          ${blitzFeedback ? `<div style="margin-top:10px; font-size:12px; font-weight:900; color:${blitzFeedback.ok?'var(--emerald)':'var(--coral)'};">${blitzFeedback.msg}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  const list = getFilteredVerbs();
+  const shown = list.slice(0, vbPage * 25);
+
+  return `
+    <div class="pop">
+      ${top}
+      <div class="scroll-pills" style="margin-bottom:10px;">
+        ${cats.map(c => `<button class="chip ${vbCat===c?'active':''}" onclick="vbCat='${esc(c)}';vbPage=1;playSfx('tap');render()">${c}</button>`).join('')}
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <input class="input" value="${escAttr(vbSearch)}" oninput="vbSearch=this.value;vbPage=1;render()" placeholder="🔍 Search verb (e.g. Go, Went, पढ़ना)..." />
+        <button class="btn btn-soft btn-sm" style="flex-shrink:0; height:42px;" onclick="openImportModal('verb')">📥 Import</button>
+      </div>
+
+      <div style="font-size:11px; font-weight:800; color:var(--muted); margin-bottom:8px;">
+        Showing ${shown.length} of ${list.length} verbs • Tap 🔊 to hear all 4 forms
+      </div>
+
+      <div class="stack">
+        ${shown.map(v => {
+          const st = state.verbMastery[v.id] || 'new';
+          const irr = v.type === 'Irregular';
+          return `
+            <div class="card" style="${st==='mastered'?'border-color:#6ee7b7; background:#f0fdf4;':''}">
+              <div class="between" style="margin-bottom:10px;">
+                <div class="row">
+                  <div class="emoji-box" style="width:46px; height:46px; font-size:24px; border-radius:14px;">${v.emoji}</div>
+                  <div>
+                    <div class="row" style="gap:6px;">
+                      <strong style="font-size:16px;">${v.v1}</strong>
+                      <span class="tag ${irr?'tag-coral':'tag-sky'}">${v.type}</span>
+                    </div>
+                    <div class="hi" style="font-size:12px; font-weight:800; color:var(--muted);">${v.hi}</div>
+                  </div>
+                </div>
+                <div class="row" style="gap:5px;">
+                  <button class="btn btn-soft btn-sm" onclick="speak('${esc(v.v1)}, ${esc(v.v2)}, ${esc(v.v3)}, ${esc(v.ving)}','en')">🔊 4 Forms</button>
+                  <button class="icon-btn" style="background:${st==='mastered'?'#10b981':'#f1f5f9'}; color:${st==='mastered'?'#fff':'#64748b'}; border:none;" onclick="toggleVerbMaster('${v.id}')">⭐</button>
+                </div>
+              </div>
+              <div class="grid-4" style="text-align:center;">
+                <div style="background:#eef2ff; border-radius:12px; padding:6px 4px;"><div style="font-size:9px; font-weight:800; color:#6366f1;">V1</div><div style="font-size:11px; font-weight:900;">${v.v1}</div></div>
+                <div style="background:#fffbeb; border-radius:12px; padding:6px 4px;"><div style="font-size:9px; font-weight:800; color:#d97706;">V2</div><div style="font-size:11px; font-weight:900;">${v.v2}</div></div>
+                <div style="background:#ecfdf5; border-radius:12px; padding:6px 4px;"><div style="font-size:9px; font-weight:800; color:#059669;">V3</div><div style="font-size:11px; font-weight:900;">${v.v3}</div></div>
+                <div style="background:#fdf2f8; border-radius:12px; padding:6px 4px;"><div style="font-size:9px; font-weight:800; color:#db2777;">V-ing</div><div style="font-size:11px; font-weight:900;">${v.ving}</div></div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      ${shown.length < list.length ? `
+        <button class="btn btn-soft btn-full" style="margin-top:12px;" onclick="vbPage++;render()">Load More Verbs (${list.length - shown.length} left)</button>
+      ` : ''}
+    </div>
+  `;
+}
+
+function toggleVerbMaster(id) {
+  if (state.verbMastery[id] === 'mastered') {
+    delete state.verbMastery[id];
+    playSfx('tap');
+    saveState();
+  } else {
+    state.verbMastery[id] = 'mastered';
+    removeWeak(id);
+    playSfx('ok');
+    awardProgress(10, 'Verb Mastered!', false);
+  }
+  render();
+}
+
+function makeBlitzQ() {
+  const all = getVerbList();
+  const v = all[Math.floor(Math.random() * all.length)];
+  const askPool = [
+    { k:'v2', l:'Pick V2 (Past Form)' },
+    { k:'v3', l:'Pick V3 (Past Participle)' },
+    { k:'ving', l:'Pick V-ing Form' },
+    { k:'hi', l:'Pick Hindi Meaning' }
+  ];
+  const p = askPool[Math.floor(Math.random() * askPool.length)];
+  const correct = v[p.k];
+  const dist = new Set();
+  while (dist.size < 3) {
+    const r = all[Math.floor(Math.random() * all.length)][p.k];
+    if (r && r !== correct) dist.add(r);
+  }
+  const opts = [correct, ...Array.from(dist)].sort(() => Math.random() - 0.5);
+  return { v, askKey: p.k, askLabel: p.l, correct, opts };
+}
+
+function startBlitz() {
+  stopBlitzTimer();
+  blitzRunning = true;
+  blitzOver = false;
+  blitzTime = 60;
+  blitzScore = 0;
+  blitzFeedback = null;
+  blitzQ = makeBlitzQ();
+  playSfx('tap');
+  render();
+
+  blitzTimer = setInterval(() => {
+    blitzTime -= 1;
+    const clk = document.getElementById('blitz-clock');
+    if (clk) clk.textContent = `⏱️ ${blitzTime}s`;
+    if (blitzTime <= 0) {
+      stopBlitzTimer();
+      blitzOver = true;
+      if (blitzScore > state.blitzHigh) state.blitzHigh = blitzScore;
+      playSfx('fanfare');
+      burstConfetti();
+      saveState();
+      render();
+    }
+  }, 1000);
+}
+
+function answerBlitz(choice) {
+  if (!blitzRunning) return;
+  if (choice === blitzQ.correct) {
+    blitzScore += 1;
+    state.qBlitz += 1;
+    if (blitzScore > state.blitzHigh) state.blitzHigh = blitzScore;
+    playSfx('ok');
+    awardProgress(8, '', true);
+    blitzFeedback = { ok: true, msg: `✅ Correct! ${blitzQ.v.v1} → ${blitzQ.correct}` };
+  } else {
+    resetCombo();
+    playSfx('err');
+    pushWeak({ id: blitzQ.v.id, type: 'verb', prompt: `⚡ ${blitzQ.v.v1} (${blitzQ.v.hi})`, answer: `${blitzQ.v.v2} / ${blitzQ.v.v3} / ${blitzQ.v.ving}`, hint: blitzQ.v.type });
+    blitzFeedback = { ok: false, msg: `❌ Correct was: ${blitzQ.correct}` };
+  }
+  blitzQ = makeBlitzQ();
+  render();
+}
+
+/* ============================================================================
+ * 11. TENSES & GRAMMAR CHEAT SHEET TAB
+ * ==========================================================================*/
+function viewTenses() {
+  const tabs = [
+    ['present', '🟢 Present (4)'],
+    ['past',    '🟠 Past (4)'],
+    ['future',  '🟣 Future (4)'],
+    ['cheat',   '📌 Cheat Sheet']
+  ];
+  const bar = `
+    <div class="scroll-pills" style="margin-bottom:12px;">
+      ${tabs.map(([id, lbl]) => `<button class="chip ${tTab===id?'active':''}" onclick="tTab='${id}';playSfx('tap');render()">${lbl}</button>`).join('')}
+    </div>
+  `;
+
+  if (tTab === 'cheat') {
+    return `
+      <div class="stack pop">
+        ${bar}
+        <div class="card">
+          <div style="font-size:14px; font-weight:900; color:var(--primary-dark); margin-bottom:8px;">👤 Singular vs Plural Subjects (कर्ता)</div>
+          <div class="grid-2">
+            <div style="background:var(--coral-soft); padding:10px; border-radius:14px;">
+              <div style="font-size:12px; font-weight:900; color:#be123c;">Singular (एकवचन)</div>
+              <div style="font-size:11px; font-weight:700; margin-top:4px;">He, She, It, Priya, Mother, Teacher</div>
+              <div style="font-size:11px; font-weight:800; color:#e11d48; margin-top:4px;">Does, Is, Was, Has, V1+s/es</div>
+            </div>
+            <div style="background:var(--sky-soft); padding:10px; border-radius:14px;">
+              <div style="font-size:12px; font-weight:900; color:#0369a1;">Plural (बहुवचन)</div>
+              <div style="font-size:11px; font-weight:700; margin-top:4px;">I, We, You, They, Children, Students</div>
+              <div style="font-size:11px; font-weight:800; color:#0284c7; margin-top:4px;">Do, Are, Were, Have, V1</div>
+            </div>
+          </div>
+          <div style="margin-top:8px; background:var(--amber-soft); padding:8px 10px; border-radius:12px; font-size:11px; font-weight:800; color:#92400e;">
+            💡 Special Rule: <b>I</b> uses <b>am</b> (Present) & <b>was</b> (Past), but takes <b>do</b> & <b>have</b>!
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:14px; font-weight:900; color:var(--purple); margin-bottom:8px;">🛠️ Helping Verbs (सहायक क्रियाएँ)</div>
+          <div class="stack" style="gap:6px; font-size:12px;">
+            <div class="between" style="background:#f8fafc; padding:8px 10px; border-radius:12px;"><strong style="color:var(--primary);">Do / Does</strong><span>Present Simple (Neg & Questions)</span></div>
+            <div class="between" style="background:#f8fafc; padding:8px 10px; border-radius:12px;"><strong style="color:var(--sky);">Is / Am / Are</strong><span>Present Continuous (+ V-ing)</span></div>
+            <div class="between" style="background:#f8fafc; padding:8px 10px; border-radius:12px;"><strong style="color:var(--amber);">Was / Were</strong><span>Past Continuous (+ V-ing)</span></div>
+            <div class="between" style="background:#f8fafc; padding:8px 10px; border-radius:12px;"><strong style="color:var(--emerald);">Has / Have / Had</strong><span>All Perfect Tenses (+ V3)</span></div>
+            <div class="between" style="background:#f8fafc; padding:8px 10px; border-radius:12px;"><strong style="color:var(--purple);">Will / Shall</strong><span>Future Tenses (Will works for all!)</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:14px; font-weight:900; color:var(--emerald); margin-bottom:8px;">⏳ Since vs For (समय के नियम)</div>
+          <div class="grid-2">
+            <div style="background:var(--emerald-soft); padding:10px; border-radius:14px;">
+              <div style="font-size:12px; font-weight:900; color:#047857;">SINCE (Point of Time)</div>
+              <div style="font-size:11px; font-weight:700; margin-top:4px;">Since morning, Monday, 4 PM, 2020</div>
+            </div>
+            <div style="background:var(--amber-soft); padding:10px; border-radius:14px;">
+              <div style="font-size:12px; font-weight:900; color:#b45309;">FOR (Duration / अवधि)</div>
+              <div style="font-size:11px; font-weight:700; margin-top:4px;">For 2 hours, 3 days, 5 years</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:14px; font-weight:900; color:var(--accent); margin-bottom:8px;">🔤 Articles: A, An, The</div>
+          <div class="stack" style="gap:6px; font-size:12px; font-weight:700;">
+            <div class="hi" style="background:var(--primary-soft); padding:8px 10px; border-radius:12px;"><b style="color:var(--primary-dark);">A</b> — व्यंजन ध्वनि (क से ज्ञ): A boy, A university (य)</div>
+            <div class="hi" style="background:var(--accent-soft); padding:8px 10px; border-radius:12px;"><b style="color:var(--accent);">An</b> — स्वर ध्वनि (अ से अः): An apple, An hour (आ), An honest girl</div>
+            <div class="hi" style="background:var(--emerald-soft); padding:8px 10px; border-radius:12px;"><b style="color:#047857;">The</b> — विशेष/अद्वितीय: The Sun, The Taj Mahal, The Ganga</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  const tagMap = { AFF:'tag-emerald', NEG:'tag-coral', INT:'tag-sky', 'I-N':'tag-amber', WH:'tag-purple', 'W-N':'tag-coral' };
+  const list = TENSES.filter(t => t.g === tTab);
+
+  return `
+    <div class="stack pop">
+      ${bar}
+      ${list.map(t => `
+        <div class="card">
+          <div class="between" style="align-items:flex-start; margin-bottom:8px;">
+            <div>
+              <span class="tag tag-indigo">Tense #${t.n}</span>
+              <div style="font-size:16px; font-weight:900; margin-top:4px;">${t.name}</div>
+              <div class="hi" style="font-size:12px; font-weight:700; color:var(--muted);">${t.hiName}</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="switchTab('translate',{tense:'${t.id}',mode:'build'})">Practice 🚀</button>
+          </div>
+
+          <div style="background:var(--amber-soft); border:1px solid #fde68a; border-radius:14px; padding:8px 10px; margin-bottom:10px;">
+            <div class="hi" style="font-size:12px; font-weight:800; color:#92400e;">✨ पहचान: ${t.pehchan}</div>
+            <div class="row" style="margin-top:5px; flex-wrap:wrap;">
+              <span class="tag tag-indigo">Helpers: ${t.help}</span>
+              <span class="tag tag-purple">Verb: ${t.vf}</span>
+            </div>
+          </div>
+
+          <div class="stack" style="gap:7px;">
+            ${t.rows.map(([code, lbl, form, hi, en]) => `
+              <div style="background:#f8fafc; border:1px solid var(--border); border-radius:14px; padding:9px 10px;">
+                <div class="between" style="margin-bottom:4px;">
+                  <span class="tag ${tagMap[code]}">${code} • ${lbl}</span>
+                  <button class="icon-btn" style="width:26px; height:26px; font-size:11px;" onclick="speak('${esc(en)}','en')">🔊</button>
+                </div>
+                <div class="mono" style="font-size:10px; font-weight:800; color:var(--primary-dark); background:#fff; padding:4px 7px; border-radius:8px; margin-bottom:4px;">${form}</div>
+                <div class="hi" style="font-size:12px; font-weight:700; color:#475569;">${hi}</div>
+                <div style="font-size:13px; font-weight:900; color:#0f172a;">${en}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ============================================================================
+ * 12. UNLIMITED BIDIRECTIONAL TRANSLATION DOJO (HINDI <-> ENGLISH)
+ * ==========================================================================*/
+function nextSentence(rerender = true) {
+  trSent = makeSentence(trTense, trType);
+  trCurDir = trDir === 'both' ? (Math.random() < 0.5 ? 'hi2en' : 'en2hi') : trDir;
+
+  const target = trCurDir === 'hi2en' ? trSent.en : trSent.hi;
+  const words = target.replace(/[?.!,।]/g, '').trim().split(/\s+/);
+  trTiles = words.map((w, i) => ({ id: `${i}_${w}`, w, used: false })).sort(() => Math.random() - 0.5);
+  trSel = [];
+  trBuildRes = null;
+  trFlipped = false;
+  trInput = '';
+  trHint = false;
+  trTypeRes = null;
+
+  if (rerender) { playSfx('tap'); render(); }
+}
+
+function viewTranslate() {
+  if (!trSent) nextSentence(false);
+  const s = trSent;
+  const isHi2En = trCurDir === 'hi2en';
+  const promptText = isHi2En ? s.hi : s.en;
+  const answerText = isHi2En ? s.en : s.hi;
+  const pLang = isHi2En ? 'hi' : 'en';
+  const aLang = isHi2En ? 'en' : 'hi';
+
+  const controls = `
+    <div class="grid-3" style="margin-bottom:8px;">
+      <button class="btn btn-sm ${trDir==='hi2en'?'btn-primary':'btn-soft'}" onclick="trDir='hi2en';nextSentence(true)">🇮🇳 हिं → En</button>
+      <button class="btn btn-sm ${trDir==='en2hi'?'btn-coral':'btn-soft'}" onclick="trDir='en2hi';nextSentence(true)">🇬🇧 En → हिं</button>
+      <button class="btn btn-sm ${trDir==='both'?'btn-emerald':'btn-soft'}" onclick="trDir='both';nextSentence(true)">🔀 Both Mix</button>
+    </div>
+
+    <div class="seg-bar" style="margin-bottom:8px;">
+      <button class="seg-btn ${trMode==='build'?'active':''}" onclick="trMode='build';playSfx('tap');render()">🧩 Tap Tiles</button>
+      <button class="seg-btn ${trMode==='flash'?'active':''}" onclick="trMode='flash';playSfx('tap');render()">⚡ Flashcards</button>
+      <button class="seg-btn ${trMode==='type'?'active':''}" onclick="trMode='type';playSfx('tap');render()">⌨️ Type</button>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:10px;">
+      <select class="select" style="font-size:11px; padding:8px;" onchange="trTense=this.value;nextSentence(true)">
+        <option value="all" ${trTense==='all'?'selected':''}>🌈 All 12 Tenses</option>
+        ${TENSES.map(t => `<option value="${t.id}" ${trTense===t.id?'selected':''}>${t.n}. ${t.name}</option>`).join('')}
+      </select>
+      <select class="select" style="font-size:11px; padding:8px;" onchange="trType=this.value;nextSentence(true)">
+        <option value="all" ${trType==='all'?'selected':''}>🎲 All 6 Types</option>
+        ${STYPES.map(x => `<option value="${x.id}" ${trType===x.id?'selected':''}>${x.id} • ${x.label}</option>`).join('')}
+      </select>
+    </div>
+  `;
+
+  const promptBanner = `
+    <div class="between" style="margin-bottom:8px;">
+      <span class="tag tag-indigo">${s.tenseName} • ${s.typeCode}</span>
+      <div class="row" style="gap:5px;">
+        ${state.combo >= 2 ? `<span class="tag tag-amber">🔥 ${state.combo}x</span>` : ''}
+        <span class="tag ${isHi2En?'tag-sky':'tag-coral'}">${isHi2En?'Hindi → English':'English → Hindi'}</span>
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,#eef2ff,#fdf2f8); border:1px solid #e0e7ff; border-radius:18px; padding:12px; display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+      <div class="emoji-box" style="width:52px; height:52px; font-size:28px; background:#fff;">
+        ${s.verbEmoji}
+      </div>
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:10px; font-weight:800; color:var(--muted); text-transform:uppercase;">${isHi2En?'Translate to English':'हिंदी में अनुवाद करें'}</div>
+        <div class="hi" style="font-size:16px; font-weight:900; margin-top:2px; line-height:1.35;">${promptText}</div>
+      </div>
+      <button class="icon-btn" style="background:#fff; color:var(--primary);" onclick="speak('${esc(promptText)}','${pLang}')">🔊</button>
+    </div>
+  `;
+
+  // MODE 1: TAP-TO-BUILD TILES
+  if (trMode === 'build') {
+    return `
+      <div class="pop">
+        ${controls}
+        <div class="card">
+          ${promptBanner}
+
+          <div class="tile-drop ${trBuildRes==='ok'?'ok':trBuildRes==='err'?'err':''}" style="margin-bottom:12px;">
+            ${trSel.length === 0 ? `<span style="font-size:12px; font-weight:700; color:#94a3b8; margin:0 auto;">Tap word tiles below to build the ${isHi2En?'English':'Hindi'} sentence...</span>` : ''}
+            ${trSel.map(t => `<button class="word-tile selected hi" ${trBuildRes?'disabled':''} onclick="unpickTile('${esc(t.id)}')">${t.w}</button>`).join('')}
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin-bottom:14px;">
+            ${trTiles.map(t => `<button class="word-tile hi ${t.used?'used':''}" ${trBuildRes?'disabled':''} onclick="pickTile('${esc(t.id)}')">${t.w}</button>`).join('')}
+          </div>
+
+          ${trBuildRes ? `
+            <div style="padding:12px; border-radius:16px; margin-bottom:12px; background:${trBuildRes==='ok'?'var(--emerald-soft)':'var(--coral-soft)'}; border:1px solid ${trBuildRes==='ok'?'#a7f3d0':'#fecdd3'};">
+              <div class="between" style="margin-bottom:4px;">
+                <strong style="font-size:12px; color:${trBuildRes==='ok'?'#047857':'#be123c'};">${trBuildRes==='ok'?'🎉 Shabash! Perfect Translation!':'💡 Correct Translation:'}</strong>
+                <button class="icon-btn" style="background:var(--primary); color:#fff; border:none;" onclick="speak('${esc(answerText)}','${aLang}')">🔊</button>
+              </div>
+              <div class="hi" style="font-size:15px; font-weight:900; margin-bottom:6px;">${answerText}</div>
+              <div class="mono" style="font-size:10px; font-weight:800; color:var(--primary-dark); background:#fff; padding:5px 8px; border-radius:8px;">Formula: ${s.formula}</div>
+            </div>
+          ` : ''}
+
+          <div class="row">
+            ${!trBuildRes ? `
+              <button class="btn btn-soft" onclick="resetTiles()">Reset</button>
+              <button class="btn btn-primary" style="flex:1;" onclick="checkBuild()">Check Answer ✓</button>
+            ` : `
+              <button class="btn btn-emerald btn-full" onclick="nextSentence(true)">Next Sentence ➡️</button>
+            `}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // MODE 2: INFINITE FLASHCARDS
+  if (trMode === 'flash') {
+    return `
+      <div class="pop">
+        ${controls}
+        <div class="flip-wrap" onclick="flipCard()">
+          <div class="flip-inner ${trFlipped?'flipped':''}">
+            <div class="flip-face flip-front">
+              <div class="between">
+                <span class="tag tag-indigo">${s.tenseName} • ${s.typeCode}</span>
+                <button class="icon-btn" onclick="event.stopPropagation();speak('${esc(promptText)}','${pLang}')">🔊</button>
+              </div>
+              <div>
+                <div style="font-size:44px; margin-bottom:8px;">${s.verbEmoji}</div>
+                <div class="hi" style="font-size:20px; font-weight:900; line-height:1.35;">${promptText}</div>
+                <div class="hi" style="font-size:11px; font-weight:700; color:var(--muted); margin-top:6px;">पहचान: ${s.pehchan}</div>
+              </div>
+              <div style="background:var(--primary-soft); color:var(--primary-dark); padding:8px; border-radius:12px; font-size:12px; font-weight:800;">👆 Tap card to reveal translation</div>
+            </div>
+
+            <div class="flip-face flip-back">
+              <div class="between">
+                <span class="tag" style="background:rgba(255,255,255,0.2); color:#fff;">${isHi2En?'English':'Hindi'} Answer</span>
+                <button class="btn btn-sm" style="background:#fff; color:var(--primary-dark);" onclick="event.stopPropagation();speak('${esc(answerText)}','${aLang}')">🔊 Listen</button>
+              </div>
+              <div>
+                <div class="hi" style="font-size:12px; opacity:0.85; margin-bottom:6px;">${promptText}</div>
+                <div class="hi" style="font-size:20px; font-weight:900; line-height:1.35; margin-bottom:10px;">${answerText}</div>
+                <div class="mono" style="font-size:11px; font-weight:800; background:rgba(0,0,0,0.22); padding:6px 10px; border-radius:10px; color:#fde68a;">${s.formula}</div>
+              </div>
+              <div class="grid-2" onclick="event.stopPropagation()">
+                <button class="btn btn-coral btn-sm" onclick="flashResult(false)">🔁 Retry Later</button>
+                <button class="btn btn-emerald btn-sm" onclick="flashResult(true)">✅ Easy!</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // MODE 3: TYPE & CHECK
+  return `
+    <div class="pop">
+      ${controls}
+      <div class="card">
+        ${promptBanner}
+        <textarea id="tr-textarea" class="textarea hi" rows="2" oninput="trInput=this.value" placeholder="${isHi2En?'Type the English translation...':'हिंदी अनुवाद लिखें...'}">${escHtml(trInput)}</textarea>
+
+        ${trHint ? `
+          <div style="margin-top:8px; background:var(--amber-soft); border:1px solid #fde68a; border-radius:12px; padding:8px 10px; font-size:12px;">
+            <div style="font-weight:800; color:#92400e;">💡 Formula: <span class="mono">${s.formula}</span></div>
+            <div class="hi" style="color:#b45309; margin-top:3px;">Starts with: <b>"${answerText.split(' ').slice(0,2).join(' ')}..."</b></div>
+          </div>
+        ` : ''}
+
+        ${trTypeRes ? `
+          <div style="margin-top:10px; padding:12px; border-radius:16px; background:${trTypeRes==='ok'?'var(--emerald-soft)':'var(--coral-soft)'}; border:1px solid ${trTypeRes==='ok'?'#a7f3d0':'#fecdd3'};">
+            <div class="between" style="margin-bottom:4px;">
+              <strong style="font-size:12px; color:${trTypeRes==='ok'?'#047857':'#be123c'};">${trTypeRes==='ok'?'🌟 Exact Match! Brilliant!':'📝 Correct Translation:'}</strong>
+              <button class="icon-btn" style="background:var(--primary); color:#fff; border:none;" onclick="speak('${esc(answerText)}','${aLang}')">🔊</button>
+            </div>
+            <div class="hi" style="font-size:15px; font-weight:900;">${answerText}</div>
+          </div>
+        ` : ''}
+
+        <div class="row" style="margin-top:12px;">
+          ${!trTypeRes ? `
+            <button class="btn btn-soft" onclick="trHint=true;playSfx('tap');render()">💡 Hint</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="checkTyped()">Check Answer ✓</button>
+          ` : `
+            <button class="btn btn-emerald btn-full" onclick="nextSentence(true)">Next Sentence ➡️</button>
+          `}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function pickTile(id) {
+  const t = trTiles.find(x => x.id === id);
+  if (!t || t.used) return;
+  t.used = true; trSel.push(t); playSfx('tap'); render();
+}
+function unpickTile(id) {
+  const t = trTiles.find(x => x.id === id);
+  if (t) t.used = false;
+  trSel = trSel.filter(x => x.id !== id); playSfx('tap'); render();
+}
+function resetTiles() {
+  trTiles.forEach(t => t.used = false); trSel = []; playSfx('tap'); render();
+}
+function cleanCmp(s) {
+  return s.toLowerCase().replace(/[?.!,।]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function checkBuild() {
+  if (!trSel.length) { showToast('Tap word tiles first!', 'info'); return; }
+  const target = trCurDir === 'hi2en' ? trSent.en : trSent.hi;
+  const aLang = trCurDir === 'hi2en' ? 'en' : 'hi';
+  const built = trSel.map(t => t.w).join(' ');
+  if (cleanCmp(built) === cleanCmp(target)) {
+    trBuildRes = 'ok';
+    state.qTrans += 1;
+    playSfx('ok'); burstConfetti();
+    awardProgress(20, 'Sentence Built!');
+    speak(target, aLang);
+  } else {
+    trBuildRes = 'err';
+    resetCombo(); playSfx('err');
+    pushWeak({ id: trSent.id, type: 'sent', prompt: trSent.hi, answer: trSent.en, hint: trSent.formula });
+    speak(target, aLang);
+  }
+  render();
+}
+
+function flipCard() {
+  trFlipped = !trFlipped;
+  playSfx('tap');
+  if (trFlipped) {
+    const target = trCurDir === 'hi2en' ? trSent.en : trSent.hi;
+    speak(target, trCurDir === 'hi2en' ? 'en' : 'hi');
+  }
+  render();
+}
+
+function flashResult(easy) {
+  if (easy) {
+    state.qTrans += 1;
+    playSfx('ok');
+    awardProgress(10, 'Flashcard!');
+  } else {
+    pushWeak({ id: trSent.id, type: 'sent', prompt: trSent.hi, answer: trSent.en, hint: trSent.formula });
+    showToast('Added to Weak Words Rescue 🛟', 'info');
+  }
+  nextSentence(true);
+}
+
+function checkTyped() {
+  const el = document.getElementById('tr-textarea');
+  if (el) trInput = el.value;
+  if (!trInput.trim()) { showToast('Type your translation first!', 'info'); return; }
+  const target = trCurDir === 'hi2en' ? trSent.en : trSent.hi;
+  const aLang = trCurDir === 'hi2en' ? 'en' : 'hi';
+  if (cleanCmp(trInput) === cleanCmp(target)) {
+    trTypeRes = 'ok';
+    state.qTrans += 1;
+    playSfx('ok'); burstConfetti();
+    awardProgress(25, 'Flawless Typing!');
+    speak(target, aLang);
+  } else {
+    trTypeRes = 'err';
+    resetCombo(); playSfx('err');
+    pushWeak({ id: trSent.id, type: 'sent', prompt: trSent.hi, answer: trSent.en, hint: trSent.formula });
+    speak(target, aLang);
+  }
+  render();
+}
+
+/* ============================================================================
+ * 13. MODALS: COMPANION SHOP, WEAK WORDS RESCUE & 1000+ CSV IMPORTER
+ * ==========================================================================*/
+function openModal(html) {
+  const r = document.getElementById('modal-root');
+  r.innerHTML = `<div class="modal-sheet">${html}</div>`;
+  r.classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal-root').classList.remove('open');
+}
+
+function openCompanionModal() {
+  playSfx('tap');
+  openModal(`
+    <div class="between" style="margin-bottom:12px;">
+      <div>
+        <div style="font-size:17px; font-weight:900;">🐾 Study Companions</div>
+        <div style="font-size:11px; color:var(--muted); font-weight:700;">Your Gems: 💎 ${state.gems}</div>
+      </div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="stack">
+      ${COMPANIONS.map(c => {
+        const owned = state.unlockedCompanions.includes(c.id);
+        const active = state.companion === c.id;
+        return `
+          <div style="border:1.5px solid ${active?'var(--primary)':'var(--border)'}; background:${active?'var(--primary-soft)':'#fff'}; border-radius:18px; padding:12px; display:flex; align-items:center; gap:12px;">
+            <span style="font-size:36px;">${c.emoji}</span>
+            <div style="flex:1;">
+              <div style="font-size:14px; font-weight:900;">${c.name}</div>
+              <div style="font-size:11px; color:var(--muted);">${c.msg}</div>
+            </div>
+            ${active
+              ? `<span class="tag tag-emerald">Active ✓</span>`
+              : owned
+                ? `<button class="btn btn-primary btn-sm" onclick="selectCompanion('${c.id}')">Use</button>`
+                : `<button class="btn btn-amber btn-sm" onclick="buyCompanion('${c.id}')">💎 ${c.cost}</button>`
+            }
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `);
+}
+
+function selectCompanion(id) {
+  state.companion = id;
+  playSfx('ok');
+  saveState();
+  openCompanionModal();
+  render();
+}
+
+function buyCompanion(id) {
+  const c = COMPANIONS.find(x => x.id === id);
+  if (!c) return;
+  if (state.gems < c.cost) {
+    playSfx('err');
+    showToast(`Need ${c.cost - state.gems} more 💎! Complete Quests or Quizzes!`, 'err');
+    return;
+  }
+  state.gems -= c.cost;
+  state.unlockedCompanions.push(id);
+  state.companion = id;
+  playSfx('fanfare');
+  burstConfetti();
+  saveState();
+  showToast(`🎉 Unlocked ${c.emoji} ${c.name}!`, 'gold');
+  openCompanionModal();
+  render();
+}
+
+function openRescueModal() {
+  playSfx('tap');
+  openModal(`
+    <div class="between" style="margin-bottom:12px;">
+      <div>
+        <div style="font-size:17px; font-weight:900; color:#be123c;">🛟 Weak Words Rescue (${state.weakQueue.length})</div>
+        <div style="font-size:11px; color:var(--muted); font-weight:700;">Review & rescue items for +10 XP each!</div>
+      </div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="stack">
+      ${state.weakQueue.map(w => `
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:16px; padding:12px;">
+          <div class="hi" style="font-size:13px; font-weight:800;">${w.prompt}</div>
+          <div class="hi" style="font-size:15px; font-weight:900; color:var(--primary-dark); margin-top:3px;">${w.answer}</div>
+          ${w.hint ? `<div style="font-size:11px; color:var(--muted); margin-top:3px;">${w.hint}</div>` : ''}
+          <div class="row" style="justify-content:flex-end; margin-top:8px;">
+            <button class="btn btn-soft btn-sm" onclick="speak('${esc(w.answer)}','en')">🔊 Hear</button>
+            <button class="btn btn-emerald btn-sm" onclick="rescueItem('${esc(w.id)}')">✅ Rescued!</button>
+          </div>
+        </div>
+      `).join('')}
+      ${state.weakQueue.length === 0 ? `<div style="text-align:center; padding:24px; font-weight:900; color:var(--emerald);">🎉 All rescued! Zero weak items left!</div>` : ''}
+    </div>
+  `);
+}
+
+function rescueItem(id) {
+  removeWeak(id);
+  playSfx('ok');
+  awardProgress(10, 'Item Rescued!', false);
+  if (state.weakQueue.length === 0) { closeModal(); render(); }
+  else openRescueModal();
+}
+
+function openImportModal(kind) {
+  playSfx('tap');
+  const isVocab = kind === 'vocab';
+  const sample = isVocab
+    ? '🌟,Brilliant,ब्रिलियंट,प्रतिभाशाली,Very bright or clever,She gave a brilliant answer.,Custom\n🚀,Explore,एक्सप्लोर,खोजना,Travel to learn new things,Let us explore science.,Custom'
+    : '🌟,Explore,Explored,Explored,Exploring,खोजना,Custom,R\n🎯,Achieve,Achieved,Achieved,Achieving,हासिल करना,Custom,R';
+
+  openModal(`
+    <div class="between" style="margin-bottom:10px;">
+      <div style="font-size:16px; font-weight:900;">📥 Import 1000+ ${isVocab?'Words':'Verbs'} Pack</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <p style="font-size:11px; color:var(--muted); margin:0 0 8px; line-height:1.4;">
+      Paste CSV or pipe-separated lines (1 per line) OR upload a <b>.csv / .txt</b> file to expand your library to 1000+ items forever!
+    </p>
+    <div class="mono" style="font-size:10px; background:#f1f5f9; padding:8px; border-radius:10px; margin-bottom:8px;">
+      ${isVocab
+        ? 'Format: Emoji, Word, HindiPron, HindiMeaning, EngMeaning, Example, Category'
+        : 'Format: Emoji, V1, V2, V3, V-ing, HindiMeaning, Category, R/I'}
+    </div>
+    <input type="file" accept=".csv,.txt,text/csv,text/comma-separated-values,text/plain" onchange="loadCsvFile(this, '${kind}')" style="font-size:11px; margin-bottom:8px;" />
+    <textarea id="csv-paste" class="textarea mono" rows="5" placeholder="${escAttr(sample)}"></textarea>
+    <div class="row" style="margin-top:10px;">
+      <button class="btn btn-soft btn-sm" onclick="document.getElementById('csv-paste').value=\`${esc(sample)}\`">Fill Sample</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="processImport('${kind}')">Import & Save 📥</button>
+    </div>
+  `);
+}
+
+function loadCsvFile(input, kind) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const box = document.getElementById('csv-paste');
+    if (box) box.value = e.target.result || '';
+  };
+  reader.readAsText(file);
+}
+
+function processImport(kind) {
+  const box = document.getElementById('csv-paste');
+  const text = (box ? box.value : '').trim();
+  if (!text) { showToast('Please paste lines or choose a CSV file first!', 'err'); return; }
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let added = 0;
+
+  lines.forEach(line => {
+    const sep = line.includes('|') ? '|' : ',';
+    const cols = line.split(sep).map(c => c.trim());
+    if (kind === 'vocab' && cols.length >= 4) {
+      state.customVocab.push({
+        id: `cv_${Date.now()}_${added}`,
+        emoji: cols[0] || '✨',
+        word: cols[1] || 'Word',
+        pron: cols[2] || '',
+        hi: cols[3] || '',
+        en: cols[4] || '',
+        ex: cols[5] || `I learned the word "${cols[1]}" today.`,
+        cat: cols[6] || 'Custom Pack'
+      });
+      added++;
+    } else if (kind === 'verb' && cols.length >= 6) {
+      state.customVerbs.push({
+        id: `cvb_${Date.now()}_${added}`,
+        emoji: cols[0] || '⚡',
+        v1: cols[1] || 'Act',
+        v2: cols[2] || 'Acted',
+        v3: cols[3] || 'Acted',
+        ving: cols[4] || 'Acting',
+        hi: cols[5] || '',
+        cat: cols[6] || 'Custom Pack',
+        type: (cols[7] || 'R').toUpperCase().startsWith('I') ? 'Irregular' : 'Regular'
+      });
+      added++;
+    }
+  });
+
+  if (added > 0) {
+    saveState();
+    playSfx('fanfare');
+    burstConfetti();
+    closeModal();
+    showToast(`🎉 Imported ${added} new ${kind === 'vocab' ? 'words' : 'verbs'}!`, 'gold');
+    render();
+  } else {
+    showToast('Could not parse lines. Check the format & try again!', 'err');
+  }
+}
+
+/* ============================================================================
+ * 14. ESCAPE HELPERS & INITIALIZATION
+ * ==========================================================================*/
+function esc(s) { return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
+function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+window.onload = function () {
+  loadState();
+  render();
+  if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+};
+</script>
+</body>
+</html>

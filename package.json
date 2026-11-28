@@ -1,0 +1,22 @@
+{
+  "name": "fluencyspark-pro",
+  "version": "1.0.0",
+  "description": "FluencySpark Pro — Class 7 English Mastery 100% Offline Android App",
+  "private": true,
+  "scripts": {
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:assets": "npx capacitor-assets generate --android"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^4.0.0",
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/splash-screen": "^6.0.2",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
